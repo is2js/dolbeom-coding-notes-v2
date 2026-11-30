@@ -20,7 +20,7 @@ const blue = ['#d6e8ed', '#99bfcb', '#75a2ae'];
 const gold = ['#fce8ad', '#ebcb83', '#c4a065'];
 const night = ['#648589', '#42676c', '#34545c'];
 const sage = ['#d0dfd6', '#a9bfb1', '#839e8f'];
-const lessonSurface = { stops: ['#fff7ed', '#f9e9dc', '#efd7c7'], grid: '#bd9d88', returnArrow: '#5f7169' };
+const lessonSurface = { stops: ['#fff1de', '#fbdcba', '#f5cba8'], grid: '#c69368', returnArrow: '#5f7169' };
 const introSurface = { stops: ['#f5fcf5', '#e8f5ed', '#d8ece1'], grid: '#78ac9d', returnArrow: '#a16142' };
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');

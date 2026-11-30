@@ -2,11 +2,12 @@
 :root {
   --progress-ink: #096a55;
   --progress-track: #d1e5dc;
-  --progress-edge: #6c9988;
+  --progress-edge: #b6dace;
 }
 
 .lesson-preview-progress {
-  background-color: #e1f0e8;
+  background-color: #207763;
+  color: #f0faf6;
   border-top-color: var(--progress-ink);
 }
 .lesson-preview-progress > summary {
@@ -17,7 +18,13 @@
 .lesson-preview-progress > summary:focus-visible { outline-color: white; }
 .lesson-preview-progress-reset { background-color: #f5fbf7; border-color: #b2d5c5; color: #225747; }
 .lesson-preview-progress-reset:hover:not(:disabled) { background-color: #d1e8dc; }
-.lesson-preview-progress-meta strong, .lesson-preview-progress-status.is-done { color: var(--progress-ink); }
+.lesson-preview-progress-caption { border-top-color: #7eb9a8; }
+.lesson-preview-progress-caption,
+.lesson-preview-progress-topic,
+.lesson-preview-progress-status { color: inherit; }
+.lesson-preview-progress-meta strong,
+.lesson-preview-progress-status.is-done { color: white; }
+.lesson-preview-progress-lessons:focus-visible { outline-color: white; }
 
 .lesson-preview-progress-meter progress,
 .lesson-preview-topic-gauge {

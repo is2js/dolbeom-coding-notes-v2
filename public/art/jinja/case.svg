@@ -2,10 +2,10 @@
   <title id="v2-jinja-case-title">카드 제목이 이미 들어 있는 HTML</title>
   <desc id="v2-jinja-case-desc">브라우저가 받은 페이지 소스 안에서 Git 제목을 찾아봅니다.</desc>
   <defs>
-    <linearGradient id="v2-jinja-case-paper" x2=".92" y2="1"><stop stop-color="#fff7ed"/><stop offset=".52" stop-color="#f9e9dc"/><stop offset="1" stop-color="#efd7c7"/></linearGradient>
+    <linearGradient id="v2-jinja-case-paper" x2=".92" y2="1"><stop stop-color="#fff1de"/><stop offset=".52" stop-color="#fbdcba"/><stop offset="1" stop-color="#f5cba8"/></linearGradient>
     <radialGradient id="v2-jinja-case-fade"><stop offset=".15" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="v2-jinja-case-mask"><rect width="760" height="550" fill="url(#v2-jinja-case-fade)"/></mask>
-    <pattern id="v2-jinja-case-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="#bd9d88" stroke-width="1"/></pattern>
+    <pattern id="v2-jinja-case-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="#c69368" stroke-width="1"/></pattern>
     <filter id="v2-jinja-case-shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="4"/></filter>
     <marker id="v2-jinja-case-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#2e8278"/></marker>
     <marker id="v2-jinja-case-back" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#5f7169"/></marker>
