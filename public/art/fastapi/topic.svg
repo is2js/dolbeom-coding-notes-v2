@@ -2,10 +2,10 @@
   <title id="v2-fastapi-topic-title">카드 한 장의 왕복</title>
   <desc id="v2-fastapi-topic-desc">브라우저의 카드가 API를 거쳐 서버 메모리에 도착합니다.</desc>
   <defs>
-    <linearGradient id="v2-fastapi-topic-paper" x2=".92" y2="1"><stop stop-color="#eff5f1"/><stop offset=".52" stop-color="#e3eee7"/><stop offset="1" stop-color="#d6e5dd"/></linearGradient>
+    <linearGradient id="v2-fastapi-topic-paper" x2=".92" y2="1"><stop stop-color="#fff7ed"/><stop offset=".52" stop-color="#f9e9dc"/><stop offset="1" stop-color="#efd7c7"/></linearGradient>
     <radialGradient id="v2-fastapi-topic-fade"><stop offset=".15" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="v2-fastapi-topic-mask"><rect width="760" height="550" fill="url(#v2-fastapi-topic-fade)"/></mask>
-    <pattern id="v2-fastapi-topic-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="#a5bbae" stroke-width="1"/></pattern>
+    <pattern id="v2-fastapi-topic-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="#bd9d88" stroke-width="1"/></pattern>
     <filter id="v2-fastapi-topic-shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="4"/></filter>
     <marker id="v2-fastapi-topic-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#2e8278"/></marker>
     <marker id="v2-fastapi-topic-back" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#5f7169"/></marker>

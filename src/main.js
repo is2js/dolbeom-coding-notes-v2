@@ -57,6 +57,7 @@ import './prose.css';
 import './markdown-practice.css';
 import './backend-art.css';
 import './backend-theme.css';
+import './backend-progress.css';
 
 const canEditCourse = import.meta.env.DEV && ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
 if (canEditCourse) {

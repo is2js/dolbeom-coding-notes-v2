@@ -20,8 +20,8 @@ const blue = ['#d6e8ed', '#99bfcb', '#75a2ae'];
 const gold = ['#fce8ad', '#ebcb83', '#c4a065'];
 const night = ['#648589', '#42676c', '#34545c'];
 const sage = ['#d0dfd6', '#a9bfb1', '#839e8f'];
-const lessonSurface = { stops: ['#eff5f1', '#e3eee7', '#d6e5dd'], grid: '#a5bbae' };
-const introSurface = { stops: ['#f5fcf5', '#e8f5ed', '#d8ece1'], grid: '#78ac9d' };
+const lessonSurface = { stops: ['#fff7ed', '#f9e9dc', '#efd7c7'], grid: '#bd9d88', returnArrow: '#5f7169' };
+const introSurface = { stops: ['#f5fcf5', '#e8f5ed', '#d8ece1'], grid: '#78ac9d', returnArrow: '#a16142' };
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const num = value => +value.toFixed(2);
@@ -275,7 +275,7 @@ function makeObject(spec) {
   }
 }
 
-function defs({ stops, grid }) {
+function defs({ stops, grid, returnArrow }) {
   return `<defs>
     <linearGradient id="PREFIX-paper" x2=".92" y2="1"><stop stop-color="${stops[0]}"/><stop offset=".52" stop-color="${stops[1]}"/><stop offset="1" stop-color="${stops[2]}"/></linearGradient>
     <radialGradient id="PREFIX-fade"><stop offset=".15" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
@@ -283,7 +283,7 @@ function defs({ stops, grid }) {
     <pattern id="PREFIX-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="${grid}" stroke-width="1"/></pattern>
     <filter id="PREFIX-shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="4"/></filter>
     <marker id="PREFIX-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#2e8278"/></marker>
-    <marker id="PREFIX-back" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#a16142"/></marker>
+    <marker id="PREFIX-back" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="${returnArrow}"/></marker>
   </defs>
   <style>
     text{font-family:Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
@@ -340,7 +340,7 @@ function renderScene(key, data){
   const diagram=wires+nodes.map((n,i)=>node(n,[sage,paper,mint][i])).join('')+stamps;
   const foot=line(36,470,724,470,'#b3c7b9',1)+rect(37,497,5,17,'#62a98c',2,'stroke="none"')+
     letters(54,511,data.caption,17,deep,'start',610);
-  return frame(key,data.title,data.caption,title+rule+diagram+foot);
+  return frame(key,data.title,data.caption,lessonMaterials(title+rule+diagram+foot));
 }
 function frame(key,title,desc,content,surface=lessonSurface) {
   return `<svg xmlns="http://www.w3.org/2000/svg" class="topic-art-svg section-art-svg" viewBox="0 0 760 550" role="img" aria-labelledby="${key}-title ${key}-desc" focusable="false">
@@ -446,7 +446,7 @@ for(const [topic,sections] of Object.entries(book)){
   await mkdir(folder,{recursive:true});
   for(const [id,data] of Object.entries(sections)){
     const key='v2-'+topic+'-'+id;
-    await writeFile(path.join(folder,id+'.svg'),lessonMaterials(renderScene(key,data)));
+    await writeFile(path.join(folder,id+'.svg'),renderScene(key,data));
     await writeFile(path.join(folder,id+'-thumb.svg'),lessonMaterials(makeThumb(data)));
   }
 }
