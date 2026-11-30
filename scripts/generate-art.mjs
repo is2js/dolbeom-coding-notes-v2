@@ -19,6 +19,9 @@ const teal = ['#b1e2d0', '#6cab99', '#42877d'];
 const blue = ['#d6e8ed', '#99bfcb', '#75a2ae'];
 const gold = ['#fce8ad', '#ebcb83', '#c4a065'];
 const night = ['#648589', '#42676c', '#34545c'];
+const slate = ['#dee7f1', '#b4c5d7', '#8fa5bf'];
+const lessonSurface = { stops: ['#fffaf2', '#fbefdf', '#f4e2d2'], grid: '#c58f6b' };
+const introSurface = { stops: ['#f5fcf5', '#e8f5ed', '#d8ece1'], grid: '#78ac9d' };
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const num = value => +value.toFixed(2);
@@ -194,7 +197,7 @@ function chip(){
     r+=box(-42,i,12,5,1,3,gold)+box(30,i,14,5,1,3,gold)+box(i,30,5,14,1,3,gold)+box(i,-42,5,12,1,3,gold);
   }
   r+=box(-31,-31,62,62,4,15,night);
-  const face=rect(4,4,46,46,'#b7d6c1',5,'stroke="#31595b" stroke-width="1.5"') + letters(27,33,'{ }',21,deep,'middle');
+  const face=rect(4,4,46,46,slate[0],5,'stroke="#425970" stroke-width="1.5"') + letters(27,33,'{ }',21,deep,'middle');
   return r+onTop(-27,-27,19,face);
 }
 function cargo(open=false){
@@ -272,12 +275,12 @@ function makeObject(spec) {
   }
 }
 
-function defs() {
+function defs({ stops, grid }) {
   return `<defs>
-    <linearGradient id="PREFIX-paper" x2=".92" y2="1"><stop stop-color="#f5fcf5"/><stop offset=".52" stop-color="#e8f5ed"/><stop offset="1" stop-color="#d8ece1"/></linearGradient>
+    <linearGradient id="PREFIX-paper" x2=".92" y2="1"><stop stop-color="${stops[0]}"/><stop offset=".52" stop-color="${stops[1]}"/><stop offset="1" stop-color="${stops[2]}"/></linearGradient>
     <radialGradient id="PREFIX-fade"><stop offset=".15" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
     <mask id="PREFIX-mask"><rect width="760" height="550" fill="url(#PREFIX-fade)"/></mask>
-    <pattern id="PREFIX-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="#78ac9d" stroke-width="1"/></pattern>
+    <pattern id="PREFIX-grid" width="64" height="31" patternUnits="userSpaceOnUse"><path d="M0 0l64 31M0 31L64 0" fill="none" stroke="${grid}" stroke-width="1"/></pattern>
     <filter id="PREFIX-shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="4"/></filter>
     <marker id="PREFIX-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#2e8278"/></marker>
     <marker id="PREFIX-back" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M1 1L9 5 1 9 3 5Z" fill="#a16142"/></marker>
@@ -301,8 +304,7 @@ function linkPoints(start,end,bend=0) {
   const [a,b]=start, [c,d]=end, mid=(a+c)/2;
   return 'M'+a+' '+b+'L'+(mid-14)+' '+(b+bend)+'Q'+mid+' '+(b+bend)+' '+(mid+11)+' '+(b+bend+Math.sign(d-b)*5)+'L'+c+' '+d;
 }
-function node({x,y,scale,entry},index,compact=false) {
-  const floor=[mint,paper,blue][index%3];
+function node({x,y,scale,entry},floor,compact=false) {
   let r=pose(x,y,scale,plinth(58,floor)+makeObject(entry.spec));
   if(!compact) {
     const labelWidth=Math.max(76,Math.min(200,[...entry.label].reduce((n,c)=>n+(/[가-힣]/.test(c)?15:8),29)));
@@ -335,16 +337,16 @@ function renderScene(key, data){
   }
   const title=letters(36,57,data.title,29,ink,'start',790);
   const rule=line(37,78,76,78,'#4f9d82',4)+ellipse(84,78,2,2,amber,'stroke="none"');
-  const diagram=wires+nodes.map((n,i)=>node(n,i)).join('')+stamps;
-  const foot=line(36,470,724,470,'#a9c8b7',1)+rect(37,497,5,17,'#62a98c',2,'stroke="none"')+
+  const diagram=wires+nodes.map((n,i)=>node(n,[slate,paper,mint][i])).join('')+stamps;
+  const foot=line(36,470,724,470,'#d4bba4',1)+rect(37,497,5,17,'#62a98c',2,'stroke="none"')+
     letters(54,511,data.caption,17,deep,'start',610);
   return frame(key,data.title,data.caption,title+rule+diagram+foot);
 }
-function frame(key,title,desc,content) {
+function frame(key,title,desc,content,surface=lessonSurface) {
   return `<svg xmlns="http://www.w3.org/2000/svg" class="topic-art-svg section-art-svg" viewBox="0 0 760 550" role="img" aria-labelledby="${key}-title ${key}-desc" focusable="false">
   <title id="${key}-title">${escape(title)}</title>
   <desc id="${key}-desc">${escape(desc)}</desc>
-  ${defs()}
+  ${defs(surface)}
   <g stroke="${ink}" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
   ${background()}
   ${content}
@@ -382,7 +384,7 @@ function icon(spec){
     case 'box':
       return box(-14,-7,28,14,0,16,blue)+onFace(-14,7,16,[3,8,13,18,23].map(x=>line(x,3,x,14,variant==='open'?'#41776b':'#628e96',1.4)).join(''));
     case 'chip':
-      return line(-17,-16,18,1,amber,5)+line(-17,2,17,-15,amber,5)+box(-10,-10,20,20,0,8,night)+onTop(-7,-7,8,rect(1,1,12,12,mint[0],2,'stroke-width="1"'));
+      return line(-17,-16,18,1,amber,5)+line(-17,2,17,-15,amber,5)+box(-10,-10,20,20,0,8,night)+onTop(-7,-7,8,rect(1,1,12,12,slate[0],2,'stroke-width="1"'));
     case 'switch':
       return rect(-17,-18,35,17,variant==='on'?mint[1]:blue[1],9)+ellipse(variant==='on'?9:-8,-9,6,6,cream);
     case 'keyboard':
@@ -416,11 +418,11 @@ function hero(){
   ];
   art+=arrowPath('M220 259L285 229')+arrowPath('M466 219L503 237 519 243')+
     arrowPath('M551 342L468 382')+arrowPath('M288 382L210 347 185 335');
-  for(const [i,n] of units.entries()) art+=node(n,i,i===1);
+  for(const [i,n] of units.entries()) art+=node(n,[mint,paper,blue,mint][i],i===1);
   art+=pathShape('M434 106l23 -13h14','none','stroke="#71988b" stroke-width="1.5"')
     +ellipse(434,106,2.1,2.1,green,'stroke="none"')
     +pill(471,79,83,'FastAPI','#f8fcf0',15);
-  return frame('v2-workbench','강의 카드가 서버를 거치는 길','브라우저, FastAPI, 데이터베이스, HTML 템플릿을 연결한 민트색 작업대.',art);
+  return frame('v2-workbench','강의 카드가 서버를 거치는 길','브라우저, FastAPI, 데이터베이스, HTML 템플릿을 연결한 민트색 작업대.',art,introSurface);
 }
 
 await mkdir(destination,{recursive:true});

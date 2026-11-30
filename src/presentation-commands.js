@@ -16,7 +16,10 @@ export function presentationCommandGroups(body) {
     for (const direction of [-1, 1]) {
       let i = index + direction;
       while (tokens[i]?.type === 'space') i += direction;
-      if (['paragraph', 'heading'].includes(tokens[i]?.type)) context.push(tokens[i].raw);
+      const neighbor = tokens[i];
+      if (['paragraph', 'heading'].includes(neighbor?.type) || (direction === 1 && neighbor?.type === 'list')) {
+        context.push(neighbor.raw);
+      }
     }
     const destructive = units.some(unit => /^(?:rmdir|remove-item|rm|del|erase|rd)\b/i.test(unit.text.trim()));
     const optionalInstall = units.some(unit => /^winget\s+install\b/i.test(unit.text.trim()));

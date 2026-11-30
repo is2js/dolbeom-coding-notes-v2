@@ -6,8 +6,38 @@
   --teal: #286e63;
   --line: #b6d0c3;
   --muted: #60766c;
+  --lesson-canvas: #f3f3ef;
+  --reading-paper: #fffdf7;
+  --reading-edge: #d9d3c4;
+  --art-paper: #fbefe2;
+  --art-edge: #d7bda4;
   background: var(--paper);
   color: #445950;
+}
+/* Navigation keeps its mint palette. Reading and diagram surfaces have their
+   own paper colors, including when opened in a dialog or presented. */
+.is-learning-flow > .workspace { background-color: var(--lesson-canvas); }
+.lesson-current-note,
+.reader-article,
+.editor-markdown-preview,
+.presentation-shell { background-color: var(--reading-paper); }
+.lesson-current-note { border-color: var(--reading-edge); }
+.lesson-current-note > footer { border-top-color: var(--reading-edge); }
+.lesson-visual-panel,
+.presentation-figure,
+.art-viewer-viewport {
+  background-color: var(--art-paper);
+  border-color: var(--art-edge);
+}
+.is-design-preview :is(.lesson-visual-figure > .isometric-grid, .presentation-figure > .presentation-figure-grid) {
+  background: linear-gradient(145deg, #fffaf2, #f4e2d2);
+  border-color: var(--art-edge);
+}
+.lesson-art-tools, .presentation-art-tools { border-top-color: var(--art-edge); }
+:is(.lesson-current-prose, .reader-article, .presentation-copy) :not(pre) > code {
+  color: #365368;
+  background-color: #e9f0f4;
+  border-color: #c9d6de;
 }
 .intro-art > img {
   aspect-ratio: 1672 / 941;
