@@ -19,8 +19,8 @@ const teal = ['#b1e2d0', '#6cab99', '#42877d'];
 const blue = ['#d6e8ed', '#99bfcb', '#75a2ae'];
 const gold = ['#fce8ad', '#ebcb83', '#c4a065'];
 const night = ['#648589', '#42676c', '#34545c'];
-const slate = ['#dee7f1', '#b4c5d7', '#8fa5bf'];
-const lessonSurface = { stops: ['#fffaf2', '#fbefdf', '#f4e2d2'], grid: '#c58f6b' };
+const sage = ['#d0dfd6', '#a9bfb1', '#839e8f'];
+const lessonSurface = { stops: ['#eff5f1', '#e3eee7', '#d6e5dd'], grid: '#a5bbae' };
 const introSurface = { stops: ['#f5fcf5', '#e8f5ed', '#d8ece1'], grid: '#78ac9d' };
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
@@ -197,7 +197,7 @@ function chip(){
     r+=box(-42,i,12,5,1,3,gold)+box(30,i,14,5,1,3,gold)+box(i,30,5,14,1,3,gold)+box(i,-42,5,12,1,3,gold);
   }
   r+=box(-31,-31,62,62,4,15,night);
-  const face=rect(4,4,46,46,slate[0],5,'stroke="#425970" stroke-width="1.5"') + letters(27,33,'{ }',21,deep,'middle');
+  const face=rect(4,4,46,46,sage[0],5,'stroke="#455e53" stroke-width="1.5"') + letters(27,33,'{ }',21,deep,'middle');
   return r+onTop(-27,-27,19,face);
 }
 function cargo(open=false){
@@ -337,8 +337,8 @@ function renderScene(key, data){
   }
   const title=letters(36,57,data.title,29,ink,'start',790);
   const rule=line(37,78,76,78,'#4f9d82',4)+ellipse(84,78,2,2,amber,'stroke="none"');
-  const diagram=wires+nodes.map((n,i)=>node(n,[slate,paper,mint][i])).join('')+stamps;
-  const foot=line(36,470,724,470,'#d4bba4',1)+rect(37,497,5,17,'#62a98c',2,'stroke="none"')+
+  const diagram=wires+nodes.map((n,i)=>node(n,[sage,paper,mint][i])).join('')+stamps;
+  const foot=line(36,470,724,470,'#b3c7b9',1)+rect(37,497,5,17,'#62a98c',2,'stroke="none"')+
     letters(54,511,data.caption,17,deep,'start',610);
   return frame(key,data.title,data.caption,title+rule+diagram+foot);
 }
@@ -384,7 +384,7 @@ function icon(spec){
     case 'box':
       return box(-14,-7,28,14,0,16,blue)+onFace(-14,7,16,[3,8,13,18,23].map(x=>line(x,3,x,14,variant==='open'?'#41776b':'#628e96',1.4)).join(''));
     case 'chip':
-      return line(-17,-16,18,1,amber,5)+line(-17,2,17,-15,amber,5)+box(-10,-10,20,20,0,8,night)+onTop(-7,-7,8,rect(1,1,12,12,slate[0],2,'stroke-width="1"'));
+      return line(-17,-16,18,1,amber,5)+line(-17,2,17,-15,amber,5)+box(-10,-10,20,20,0,8,night)+onTop(-7,-7,8,rect(1,1,12,12,sage[0],2,'stroke-width="1"'));
     case 'switch':
       return rect(-17,-18,35,17,variant==='on'?mint[1]:blue[1],9)+ellipse(variant==='on'?9:-8,-9,6,6,cream);
     case 'keyboard':
@@ -425,6 +425,20 @@ function hero(){
   return frame('v2-workbench','강의 카드가 서버를 거치는 길','브라우저, FastAPI, 데이터베이스, HTML 템플릿을 연결한 민트색 작업대.',art,introSurface);
 }
 
+// Shared objects use the full palette on the cover. For the lessons, translate
+// the blue and ochre materials into sage while retaining their light/shadow.
+function lessonMaterials(svg) {
+  return svg.replace(/((?:fill|stroke|stop-color)=")#([\da-f]{6})"/gi, (paint, attr, hex) => {
+    const [r,g,b] = hex.match(/../g).map(channel => parseInt(channel,16));
+    if ((g >= r && g >= b && b >= r - 5) || (r < g && Math.max(g,b) < 100)) return paint;
+    const gray = .213*r + .715*g + .072*b;
+    const chroma = Math.min(13, gray*.4, (255-gray)*.4);
+    const sageHex = [gray-chroma, gray+chroma*.32, gray-chroma*.25]
+      .map(channel => Math.round(channel).toString(16).padStart(2,'0')).join('');
+    return attr+'#'+sageHex+'"';
+  });
+}
+
 await mkdir(destination,{recursive:true});
 await writeFile(path.join(destination,'hero.svg'),hero());
 for(const [topic,sections] of Object.entries(book)){
@@ -432,8 +446,8 @@ for(const [topic,sections] of Object.entries(book)){
   await mkdir(folder,{recursive:true});
   for(const [id,data] of Object.entries(sections)){
     const key='v2-'+topic+'-'+id;
-    await writeFile(path.join(folder,id+'.svg'),renderScene(key,data));
-    await writeFile(path.join(folder,id+'-thumb.svg'),makeThumb(data));
+    await writeFile(path.join(folder,id+'.svg'),lessonMaterials(renderScene(key,data)));
+    await writeFile(path.join(folder,id+'-thumb.svg'),lessonMaterials(makeThumb(data)));
   }
 }
 console.log('Wrote eight lecture art sets and the backend workbench.');
