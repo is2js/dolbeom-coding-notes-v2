@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 강의 카드 · 서버 템플릿</title>
+  <link rel="stylesheet" href="./preview.css">
+  <script defer src="./alpine.js"></script>
+  <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="bg-slate-100 p-6 font-sans">
+  <main class="mx-auto max-w-3xl">
+    <p>16강 완성 화면 미리보기 · 예시 카드 2장</p>
+    <h1 class="mb-4 text-2xl font-bold">나의 강의 카드</h1>
+    <div class="grid gap-4 md:grid-cols-2">
+
+      <article class="rounded-xl bg-white p-6" x-data="{ open: false }">
+        <h2 class="text-xl font-bold">윈도우 터미널</h2>
+        <p>30분</p>
+        <button class="rounded border px-3 py-2" type="button" @click="open = !open"
+          :aria-expanded="open.toString()" aria-controls="detail-1"
+          x-text="open ? '설명 접기' : '설명 보기'">설명 보기</button>
+        <p id="detail-1" x-show="open" x-cloak>폴더를 확인하고 탐색기와 오갑니다.</p>
+      </article>
+
+      <article class="rounded-xl bg-white p-6" x-data="{ open: false }">
+        <h2 class="text-xl font-bold">Git</h2>
+        <p>25분</p>
+        <button class="rounded border px-3 py-2" type="button" @click="open = !open"
+          :aria-expanded="open.toString()" aria-controls="detail-2"
+          x-text="open ? '설명 접기' : '설명 보기'">설명 보기</button>
+        <p id="detail-2" x-show="open" x-cloak>변경을 확인하고 기록합니다.</p>
+      </article>
+
+    </div>
+    <p class="mt-6"><a class="underline" href="../downloads/16-template.zip" download>내 PC에서 실행할 16강 실습 파일</a></p>
+  </main>
+</body>
+</html>

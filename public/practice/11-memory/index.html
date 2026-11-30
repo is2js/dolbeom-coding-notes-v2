@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 강의 카드</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+  <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="bg-slate-100 p-6 font-sans">
+  <main class="mx-auto max-w-3xl" x-data="cardApp()" x-init="loadCards()">
+    <h1 class="mb-4 text-2xl font-bold">나의 강의 카드</h1>
+    <section class="mb-6 rounded-xl bg-white p-6" aria-label="카드 등록">
+      <p class="mb-2">08강에서 만든 카드를 서버로 보내 보세요.</p>
+      <button class="rounded border px-3 py-2" type="button" @click="sendCard(sourceCards[1])" :disabled="busy">Git 카드 보내기</button>
+      <button class="rounded border px-3 py-2" type="button" @click="sendCard(sourceCards[0])" :disabled="busy">윈도우 터미널 카드 보내기</button>
+      <details class="mt-4">
+        <summary>내 카드 한 장 추가하기</summary>
+        <form class="mt-3 grid gap-2" @submit.prevent="sendCard(draft)">
+          <label>제목 <input class="border" required maxlength="100" x-model="draft.title"></label>
+          <label>시간(분) <input class="border" type="number" min="1" max="1440" required x-model.number="draft.minutes"></label>
+          <label>설명 <input class="border" required maxlength="500" x-model="draft.description"></label>
+          <button class="rounded border px-3 py-2" :disabled="busy">내 카드 보내기</button>
+        </form>
+      </details>
+      <p class="mt-2 text-sm" role="status" x-text="message"></p>
+    </section>
+    <h2 class="mb-2 font-bold">서버에서 읽은 카드</h2>
+    <div class="grid gap-4 md:grid-cols-2">
+      <template x-for="lesson in lessons" :key="lesson.id">
+        <article class="rounded-xl bg-white p-6" x-data="{ open: false }">
+          <h3 class="text-xl font-bold" x-text="lesson.title"></h3>
+          <p><span x-text="lesson.minutes"></span>분</p>
+          <button class="rounded border px-3 py-2" type="button" @click="open = !open"
+            :aria-expanded="open.toString()" :aria-controls="'detail-' + lesson.id"
+            x-text="open ? '설명 접기' : '설명 보기'"></button>
+          <p :id="'detail-' + lesson.id" x-show="open" x-cloak x-text="lesson.description"></p>
+        </article>
+      </template>
+    </div>
+  </main>
+  <script>
+    function cardApp() {
+      return {
+        sourceCards: [
+          { title: '윈도우 터미널', minutes: 30, description: '폴더를 확인하고 탐색기와 오갑니다.' },
+          { title: 'Git', minutes: 25, description: '변경을 확인하고 기록합니다.' }
+        ],
+        lessons: [],
+        draft: { title: '', minutes: 15, description: '' },
+        message: '',
+        busy: false,
+        async loadCards() {
+          try {
+            const response = await fetch('/api/lessons');
+            if (!response.ok) throw new Error('카드를 읽지 못했습니다.');
+            this.lessons = await response.json();
+            this.message = '서버에서 읽은 카드 ' + this.lessons.length + '장';
+          } catch {
+            this.message = '서버를 실행하고 이 페이지를 127.0.0.1:8000에서 열어 주세요.';
+          }
+        },
+        async sendCard(card) {
+          this.busy = true;
+          try {
+            const response = await fetch('/api/lessons', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(card)
+            });
+            if (!response.ok) throw new Error('카드를 저장하지 못했습니다.');
+            await this.loadCards();
+          } catch {
+            this.message = '카드 내용을 확인하고 서버 연결을 확인해 주세요.';
+          } finally {
+            this.busy = false;
+          }
+        }
+      };
+    }
+  </script>
+</body>
+</html>

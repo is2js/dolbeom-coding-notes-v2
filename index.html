@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2</title>
+<meta name="description" content="Alpine.js 강의 카드 두 장으로 시작해 FastAPI, SQLite, PostgreSQL과 Jinja2까지 이어가는 돌범의 백엔드 실습 노트.">
+<meta property="og:title" content="돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2">
+<meta property="og:description" content="같은 카드로 배우는 FastAPI와 데이터베이스. 1편 08강 다음 이야기.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://is2js.github.io/dolbeom-coding-notes-v2/">
+<meta property="og:image" content="https://is2js.github.io/dolbeom-coding-notes-v2/brand/social-preview.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eaf6ee">
+<link rel="icon" href="./brand/book.svg" type="image/svg+xml">
+</head><body>
+<div x-data="notebook" @keydown.window="shortcut($event)" @click="handleCopy($event)">
+<a class="skip" href="#main-content" @click.prevent="focusMain()">본문으로 이동</a>
+<header class="mast" :class="{'reader-mast':page!=='home'}">
+  <a class="identity" href="#/"><img src="./brand/book.svg" width="35" height="35" alt=""><span>돌범의 강의 노트 <small>VOL. 02</small></span></a>
+  <nav aria-label="주 메뉴">
+    <a href="#/curriculum" :aria-current="homePart==='curriculum' ? 'location' : null">강의 목차</a>
+    <a href="#/instructor" class="nav-about">강사 소개</a>
+    <a class="volume-link" href="https://is2js.github.io/dolbeom-coding-notes/" target="_blank" rel="noopener">1편 <span>↗</span></a>
+    <button x-cloak x-show="ready && page!=='home'" class="nav-tool" @click="togglePresent()" :title="present?'발표 종료 (P)':'이 위치에서 발표 (P)'" x-text="present?'발표 종료 P':'발표 P'"></button>
+    <button x-cloak x-show="ready && page!=='home'" @click="fullscreen()" aria-label="전체 화면 전환 (F)" title="전체 화면 (F)" class="full-button">⛶</button>
+  </nav>
+</header>
+<p class="loading" x-show="!ready" role="status" x-text="error || '강의 노트를 여는 중입니다…'"></p>
+<template x-if="ready"><div>
+<main tabindex="-1" x-show="page==='home'" class="home">
+  <section class="hero">
+    <div class="hero-copy"><div class="folio"><i></i> BACKEND FIELD NOTES <span>/</span> VOL. 02</div>
+      <p class="byline">돌범이 풀어주는</p><h1>백엔드 <em>첫 실습</em></h1>
+      <p class="dek">브라우저에 있던 카드가 서버를 거쳐<br class="desktop-break"> 데이터베이스에 남기까지.</p>
+      <p class="hero-text">1편의 강의 카드 두 장으로 FastAPI를 열고, 데이터를 저장하고, HTML을 만들어 봅니다.</p>
+      <div class="actions"><a class="primary" :href="resumeHref"><span x-text="last?'이어서 학습하기':'09강 시작하기'"></span> <span>→</span></a><a class="text-link" href="#/curriculum">목차 보기 <span>↓</span></a></div>
+      <div class="start-resources"><a href="https://is2js.github.io/dolbeom-coding-notes/#/lesson/web/section-web-json-card" target="_blank" rel="noopener">1편 08강 카드 복습 ↗</a><a href="./practice/downloads/09-start.zip" download>시작 파일 ↓</a></div>
+    </div>
+    <figure class="hero-figure"><div class="art-index"><span>FIG. 01</span><span>DATA FLOW</span></div><img class="hero-illustration" :src="asset('art/hero.svg') + still" width="760" height="550" alt="한 장의 강의 카드가 브라우저에서 서버를 거쳐 데이터베이스로 이동하는 민트색 작업대"><figcaption><span class="signal"></span> 브라우저 <b>→</b> 서버 <b>→</b> 데이터베이스</figcaption></figure>
+  </section>
+  <div class="course-meta"><span><b>09–16</b> 강의</span><span><b x-text="totalMinutes"></b> 분 실습</span><span><b>Windows</b> · PyCharm</span><a href="./practice/preview/index.html" target="_blank" rel="noopener">완성 카드 보기 ↗</a></div>
+  <section class="syllabus block-section" id="curriculum"><div class="section-title"><div><div class="folio"><i></i> CURRICULUM</div><h2>강의 목차</h2></div><span class="small-count" x-text="course.lessons.length + '개 주제'"></span></div>
+    <div class="catalog"><template x-for="item in course.lessons" :key="item.id">
+      <a class="catalog-item" :href="url('lesson',item.id,'case')"><div class="catalog-top"><span class="chapter" x-text="'CH. ' + pad(item.number)"></span><span x-text="item.minutes + '분'"></span></div>
+      <img :src="art(item.id,'topic',true)" width="160" height="112" alt="" loading="lazy"><small x-text="stage(item)[1]"></small><h3 x-text="item.title"></h3><span class="catalog-arrow" aria-hidden="true">↗</span></a>
+    </template></div>
+  </section>
+  <section class="goals block-section"><div><div class="folio"><i></i> LEARNING OUTCOMES</div><h2>수강 후<br>할 수 있는 일</h2><a class="text-link" :href="url('present','alpine-cards','intro')">강의 목표 발표하기 ↗</a></div>
+    <ol><template x-for="(goal,i) in outcomes" :key="goal[0]"><li><span class="goal-n" x-text="pad(i+1)"></span><div><strong x-text="goal[0]"></strong><p x-text="goal[1]"></p></div></li></template></ol>
+  </section>
+  <div class="profile-panel"><img class="profile-photo" src="./brand/portrait-bright.png" alt="강사 돌범" loading="lazy" width="104" height="116"><div id="profile-slot"></div></div>
+</main>
+<template x-if="page!=='home'"><main tabindex="-1" class="reader" :class="{'is-present':present,'is-edit':page==='editor'}">
+  <div class="reader-head"><div><a href="#/">강의 노트 2</a><span>/</span><strong x-text="pad(lesson.number)+'강 · '+stage(lesson)[1]"></strong></div>
+    <div class="reader-tools"><button x-show="canEdit && !present" @click="edit()" x-text="page==='editor'?'본문 보기':'강의 편집'"></button><small x-text="'업데이트 '+updated"></small></div></div>
+  <div class="reader-grid" :class="{'nav-closed':!navOpen}">
+    <aside class="toc" x-show="navOpen && !present"><div class="side-head"><b>강의 목차</b><button @click="navOpen=false" aria-label="목차 닫기">×</button></div>
+      <div class="progress-caption"><span>학습 진행</span><b x-text="completedCount+'/'+sectionCount"></b></div><progress :value="completedCount" :max="sectionCount"></progress>
+      <template x-for="item in course.lessons" :key="item.id"><div class="topic-group" :class="{'active':lesson.id===item.id}">
+        <button class="topic-title" @click="openTopic=openTopic===item.id?'':item.id" :aria-expanded="openTopic===item.id"><span x-text="pad(item.number)"></span><b x-text="stage(item)[1]"></b><i x-text="openTopic===item.id?'−':'+'"></i></button>
+        <div x-show="openTopic===item.id"><template x-for="s in item.sections" :key="s.id"><a class="sub-link" :href="url(page,item.id,s.id)" :aria-current="lesson.id===item.id && section.id===s.id?'page':null"><span x-text="done[item.id+'/'+s.id]?'✓':'·'"></span><span x-text="s.title"></span></a></template></div>
+      </div></template>
+      <button class="reset" @click="resetProgress()" x-show="completedCount">진도 초기화</button>
+    </aside>
+    <div class="reader-main">
+      <div class="reader-controls"><button x-show="!present" @click="navOpen=!navOpen" :aria-expanded="navOpen">☰ 목차</button>
+        <label><span class="sr">주제 선택</span><select aria-label="주제 선택" @change="navigate(page,$event.target.value,'case')"><template x-for="item in course.lessons" :key="item.id"><option :value="item.id" :selected="lesson.id===item.id" x-text="pad(item.number)+' · '+stage(item)[1]"></option></template></select></label>
+        <label class="section-select"><span class="sr">소주제 선택</span><select aria-label="소주제 선택" @change="navigate(page,lesson.id,$event.target.value)"><template x-for="(s,i) in lesson.sections" :key="lesson.id+s.id"><option :value="s.id" :selected="s.id===section.id" x-text="(i+1)+' · '+s.title"></option></template></select></label>
+        <button class="arrow" @click="move(-1)" :disabled="atStart" aria-label="이전 소주제">←</button><button class="arrow" @click="move(1)" :disabled="atEnd" aria-label="다음 소주제">→</button></div>
+      <nav class="sub-strip" aria-label="소주제 바로가기" x-show="!intro && !present && page!=='editor'"><template x-for="(s,i) in lesson.sections" :key="lesson.id+'/'+s.id"><a :href="url('lesson',lesson.id,s.id)" :aria-current="s.id===section.id?'step':null"><img :src="art(lesson.id,s.id,true)" width="50" height="35" alt=""><span><small x-text="pad(i+1)"></small><b x-text="s.title"></b></span></a></template></nav>
+      <template x-if="intro"><section class="intro-slide"><div class="folio"><i></i> VOL. 02 · 강의 목표</div><h1>수강 후 할 수 있는 일</h1><ol><template x-for="goal in outcomes" :key="goal[0]"><li><strong x-text="goal[0]"></strong> <span x-text="goal[1]"></span></li></template></ol><button class="primary" @click="move(1)">첫 사례로 →</button></section></template>
+      <template x-if="!intro"><div>
+      <div class="reader-title"><div class="folio"><i></i><span x-text="'CH. '+pad(lesson.number)+' / '+stage(lesson)[1]"></span><span x-text="(sectionIndex+1)+' / '+lesson.sections.length"></span></div><h1 x-text="section.title"></h1></div>
+      <template x-if="page!=='editor'"><div>
+        <div class="reading-columns"><figure class="plate"><button class="art-hit" @click="zoom()" aria-label="설명 그림 크게 보기"><img :src="art(lesson.id,section.id)+still" width="760" height="550" :alt="section.title+' 설명 그림'"></button>
+          <figcaption><span x-text="stage(lesson)[1]"></span><button @click="pause()" x-text="paused?'그림 재생':'움직임 멈춤'"></button><button @click="zoom()">확대 ⤢</button></figcaption></figure>
+          <article class="copy-col"><template x-if="present"><div><ul class="slide-points"><template x-for="point in section.points" :key="point"><li x-html="md(point)"></li></template></ul><div class="prose" x-html="codes(section.body)"></div></div></template>
+          <template x-if="!present"><div class="prose" x-html="md(section.body)"></div></template></article></div>
+        <footer class="step-foot"><a :href="zip(true)" download>시작 파일 ↓</a><a :href="zip()" download>단계 완성본 ↓</a><button @click="toggleDone()" :aria-pressed="isDone" x-text="isDone?'✓ 학습 완료':'학습 완료 표시'"></button><button x-show="!atEnd" @click="move(1)">다음 소주제 →</button><a x-show="atEnd" href="#/curriculum">전체 목차 ↑</a></footer>
+      </div></template>
+      <template x-if="page==='editor'"><section class="editor"><form @submit.prevent="saveNow()"><label>주제 제목<input x-model="lesson.title" @input.debounce.300ms="draftChanged()"></label><label>소주제 제목<input x-model="section.title" @input.debounce.300ms="draftChanged()"></label><label>마크다운 본문<textarea x-model="section.body" @input="draftChanged()" rows="17"></textarea></label><label>발표 요점 · 한 줄에 하나<textarea :value="section.points.join('\n')" @input="section.points=$event.target.value.split('\n');draftChanged()" rows="4"></textarea></label><button class="primary" type="submit">원본에 저장</button><p role="status" x-text="syncState.message"></p><div x-show="syncState.conflict"><button type="button" @click="useFile()">파일 내용 불러오기</button><button type="button" @click="keepDraft()">내 초안 반영</button></div></form><div class="prose" x-html="md(section.body)"></div></section></template>
+      </div></template>
+    </div></div>
+</main></template>
+<footer class="site-foot"><div><img src="./brand/book.svg" width="22" height="22" alt=""> 돌범의 강의 노트 <small>VOL. 02</small></div><a href="https://is2js.github.io/dolbeom-coding-notes/" target="_blank" rel="noopener">1편 강의 노트 ↗</a></footer>
+<dialog id="zoom-view" @click="if($event.target===$el) $el.close()"><div class="zoom-bar"><b x-text="section?.title"></b><button @click="zoomNative=!zoomNative" x-text="zoomNative?'화면 맞춤':'원본 크기'"></button><button @click="$el.closest('dialog').close()" aria-label="그림 확대 닫기">닫기 ×</button></div><div class="zoom-scroll" :class="{'native':zoomNative}"><img :src="zoomSrc" :alt="section?.title"></div></dialog>
+</div></template>
+</div><script type="module" src="/src/main.js"></script></body></html>

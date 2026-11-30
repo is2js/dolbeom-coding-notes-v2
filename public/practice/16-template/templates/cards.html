@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>나의 강의 카드 · 서버 템플릿</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+  <style>[x-cloak] { display: none !important; }</style>
+</head>
+<body class="bg-slate-100 p-6 font-sans">
+  <main class="mx-auto max-w-3xl">
+    <h1 class="mb-4 text-2xl font-bold">나의 강의 카드</h1>
+    <div class="grid gap-4 md:grid-cols-2">
+      {% for lesson in lessons %}
+      <article class="rounded-xl bg-white p-6" x-data="{ open: false }">
+        <h2 class="text-xl font-bold">{{ lesson.title }}</h2>
+        <p>{{ lesson.minutes }}분</p>
+        <button class="rounded border px-3 py-2" type="button" @click="open = !open"
+          :aria-expanded="open.toString()" aria-controls="detail-{{ lesson.id }}"
+          x-text="open ? '설명 접기' : '설명 보기'">설명 보기</button>
+        <p id="detail-{{ lesson.id }}" x-show="open" x-cloak>{{ lesson.description }}</p>
+      </article>
+      {% else %}
+      <p>등록된 카드가 없습니다. 등록 화면에서 카드 한 장을 보내 보세요.</p>
+      {% endfor %}
+    </div>
+    <p class="mt-6"><a class="underline" href="/register">카드 등록 화면 열기</a></p>
+  </main>
+</body>
+</html>
