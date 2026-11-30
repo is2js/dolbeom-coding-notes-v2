@@ -9,12 +9,14 @@ const course=validateCourse(JSON.parse(readFileSync(file('data/course.json'),'ut
 assert.deepEqual(course.lessons.map(l=>l.id),Object.keys(stages));
 for(const lesson of course.lessons){
   const topic='art/'+lesson.id+'/';
-  for(const key of ['topic',...lesson.sections.map(s=>s.id)]){
+  for(const key of ['topic','case',...lesson.sections.map(s=>s.id),'recap']){
     for(const suffix of ['.svg','-thumb.svg'])file(topic+key+suffix);
   }
   const stage=stages[lesson.id][0];
   file('practice/downloads/'+stage+'.zip');file('practice/'+stage+'/README.md');
-  for(const section of lesson.sections)for(const match of section.body.matchAll(/\]\(\.\/([^ )#]+)(?:#[^)]*)?\)/g))file(match[1]);
+  for(const body of [lesson.case.body,...lesson.sections.map(s=>s.body),lesson.closing]){
+    for(const match of body.matchAll(/\]\(\.\/([^ )#]+)(?:#[^)]*)?\)/g))file(match[1]);
+  }
 }
 for(const path of ['art/hero.svg','brand/social-preview.png','brand/portrait-bright.png','practice/preview/index.html'])file(path);
 if(dist){
@@ -23,4 +25,4 @@ if(dist){
   assert(assets.length>=2,'빌드된 JS/CSS 경로 확인');
   for(const url of assets)file(url.slice(url.lastIndexOf('assets/')));
 }
-console.log(course.lessons.length+'개 주제 · '+course.lessons.reduce((n,l)=>n+l.sections.length,0)+'개 소주제 · 아트·실습·링크 검사 통과');
+console.log(course.lessons.length+'개 주제 · '+course.lessons.reduce((n,l)=>n+2+l.sections.filter(s=>!s.optional).length,0)+'개 학습 화면 · 아트·실습·링크 검사 통과');

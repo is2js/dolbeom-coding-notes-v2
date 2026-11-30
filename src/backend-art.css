@@ -1,0 +1,9 @@
+/* The SVGs expose a still frame at #still. Switch the actual artwork source
+   for reduced motion and for every paused workbench, including the zoom dialog. */
+.backend-scene-still,
+.workbench-illustration.is-motion-paused .backend-scene-moving { display: none; }
+.workbench-illustration.is-motion-paused .backend-scene-still { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .backend-scene-moving { display: none; }
+  .backend-scene-still { display: inline; }
+}

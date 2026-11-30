@@ -1,55 +1,102 @@
-export const outcomes = [
-  ['Python 프로젝트를 실행합니다.', 'PyCharm에서 가상환경을 선택하고 FastAPI 서버를 켭니다.'],
-  ['카드 데이터를 주고받습니다.', '브라우저에서 카드를 보내고 서버가 돌려준 값을 확인합니다.'],
-  ['데이터를 보관하고 옮깁니다.', 'SQLite에 저장한 카드를 Docker로 실행한 PostgreSQL로 옮깁니다.'],
-  ['화면에 보이는 값을 DB에서 찾습니다.', 'PyCharm 또는 터미널에서 내가 만든 카드 한 행을 조회합니다.'],
-  ['서버와 브라우저의 역할을 나눕니다.', 'Jinja2로 카드 목록을 렌더링하고 Alpine.js로 펼침 버튼을 완성합니다.'],
-];
-
+export const FIRST_LESSON_NUMBER = 9;
 export const stages = {
   'alpine-cards': ['09-start', 'Alpine.js'], pycharm: ['10-pycharm', 'PyCharm'],
   fastapi: ['11-memory', 'FastAPI'], sqlite: ['12-sqlite', 'SQLite'],
   docker: ['13-docker', 'Docker'], postgres: ['14-postgres', 'PostgreSQL'],
   'db-tools': ['15-inspect', 'Database'], jinja: ['16-template', 'Jinja2'],
 };
-const validText = value => typeof value === 'string' && value.trim().length > 0;
-const validId = value => typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value);
-
+export const COURSE_IDS = Object.keys(stages);
+export const SCENES = ['terminal', 'vscode', 'pycharm', 'browser', 'code', 'git', 'architecture'];
+export const SECTION_ILLUSTRATIONS = COURSE_IDS;
+const isObject = value => value && typeof value === 'object' && !Array.isArray(value);
+function assert(ok, message) { if (!ok) throw new Error(message); }
+function str(value, name, allowEmpty = false) {
+  assert(typeof value === 'string' && value.length < 250000 && (allowEmpty || value.trim().length > 0), `${name}: 텍스트를 확인해 주세요.`);
+}
+function strings(value, name) {
+  assert(Array.isArray(value) && value.length <= 100, `${name}: 목록 형식을 확인해 주세요.`);
+  value.forEach(item => str(item, name));
+}
+function boundedText(value, name, maxLength, allowEmpty = false) {
+  str(value, name, allowEmpty);
+  assert(value.length <= maxLength, `${name}: ${maxLength}자 이내로 작성해 주세요.`);
+}
+function unique(items, name) {
+  const ids = new Set();
+  for (const item of items) {
+    assert(isObject(item), `${name}: 항목 형식을 확인해 주세요.`);
+    str(item.id, `${name} ID`);
+    assert(/^[a-z0-9][a-z0-9_-]{0,79}$/.test(item.id) && !ids.has(item.id), `${name}: ID는 고유한 영문·숫자여야 합니다.`);
+    ids.add(item.id);
+  }
+}
 export function validateCourse(course) {
-  if (!validText(course?.title) || !Array.isArray(course.lessons) || !course.lessons.length)
-    throw Error('강의 제목과 목차가 필요합니다.');
-  const topics = new Set();
-  for (const lesson of course.lessons) {
-    if (!Object.hasOwn(stages, lesson.id) || topics.has(lesson.id) || !validText(lesson.title)
-        || !validText(lesson.summary) || !Number.isInteger(lesson.number) || !(lesson.minutes > 0))
-      throw Error('주제 번호·제목·시간을 확인해 주세요.');
-    topics.add(lesson.id);
-    const ids = new Set();
-    if (!Array.isArray(lesson.sections) || lesson.sections.at(0)?.id !== 'case' || lesson.sections.at(-1)?.id !== 'recap')
-      throw Error('각 주제는 시작 사례와 핵심 정리가 필요합니다.');
-    for (const section of lesson.sections) {
-      if (!validId(section.id) || ids.has(section.id) || !validText(section.title) || !validText(section.body)
-        || !Array.isArray(section.points) || !section.points.length || !section.points.every(validText))
-        throw Error('소주제의 제목·본문·발표 요점을 확인해 주세요.');
-      ids.add(section.id);
+  assert(isObject(course) && course.schemaVersion === 1, '지원하는 강의 파일은 schemaVersion 1입니다.');
+  str(course.title, '강의 제목'); str(course.subtitle, '부제'); str(course.author, '작성자');
+  assert(Array.isArray(course.lessons) && course.lessons.length === COURSE_IDS.length, `${COURSE_IDS.length}개의 강의가 모두 포함되어야 합니다.`);
+  unique(course.lessons, '강의');
+  assert(COURSE_IDS.every(id => course.lessons.some(l => l.id === id)), `강의 ID가 기본 ${COURSE_IDS.length}개 주제와 다릅니다.`);
+  for (const [index, lesson] of course.lessons.entries()) {
+    assert(lesson.number === index + FIRST_LESSON_NUMBER, '강의 번호가 현재 주제 순서와 다릅니다. 순서대로 번호를 정리해 주세요.');
+    str(lesson.title, '강의 제목'); str(lesson.shortTitle, '짧은 제목'); str(lesson.subtitle, '강의 부제');
+    assert(Number.isFinite(lesson.durationMinutes) && lesson.durationMinutes > 0 && lesson.durationMinutes <= 300, '강의 예상 시간을 확인해 주세요.');
+    assert(isObject(lesson.case) && ['example', 'real'].includes(lesson.case.kind), '사례 구분을 확인해 주세요.');
+    ['title', 'body', 'question'].forEach(k => str(lesson.case[k], `사례 ${k}`));
+    if (lesson.presentation !== undefined) {
+      const presentation = lesson.presentation;
+      assert(isObject(presentation), '발표 정보: 객체 형식을 확인해 주세요.');
+      str(presentation.caseSummary, '발표 사례 요약');
+      str(presentation.returnSummary, '발표 복귀 요약', true);
+      assert(isObject(presentation.demo), '발표 실전 시연: 객체 형식을 확인해 주세요.');
+      boundedText(presentation.demo.program, '발표 시연 프로그램', 160);
+      boundedText(presentation.demo.file, '발표 시연 파일', 160, true);
+      boundedText(presentation.demo.command, '발표 시연 명령어', 4000, true);
+      boundedText(presentation.demo.expectedResult, '발표 시연 예상 결과', 300);
+      assert(Number.isFinite(presentation.demo.durationMinutes) && presentation.demo.durationMinutes > 0 && presentation.demo.durationMinutes <= 60, '발표 시연 시간: 0분 초과 60분 이하의 숫자를 입력해 주세요.');
     }
+    assert(Array.isArray(lesson.sections) && lesson.sections.length > 0 && lesson.sections.length <= 100, '본문은 최소 한 절이 필요합니다.');
+    unique(lesson.sections, '본문');
+    lesson.sections.forEach(s => {
+      str(s.title, '절 제목'); str(s.body, '본문');
+      assert(Number.isFinite(s.minutes) && s.minutes > 0 && s.minutes <= 300 && typeof s.optional === 'boolean', '절의 시간·본편/보충 구분을 확인해 주세요.');
+      if (s.illustrationId !== undefined) assert(SECTION_ILLUSTRATIONS.includes(s.illustrationId), '본문 개념 그림: 지원하는 그림을 선택해 주세요.');
+      if (s.presentationPoints !== undefined) {
+        strings(s.presentationPoints, '발표 핵심 요점');
+      }
+    });
+    assert(Array.isArray(lesson.steps) && lesson.steps.length > 0 && lesson.steps.length <= 100, '시연은 최소 한 단계가 필요합니다.');
+    unique(lesson.steps, '시연');
+    lesson.steps.forEach(s => {
+      str(s.title, '시연 제목'); str(s.description, '시연 설명');
+      assert(SCENES.includes(s.scene), '지원하지 않는 시연 화면입니다.');
+      ['code', 'output', 'language', 'fileName', 'focus'].forEach(k => str(s[k], `시연 ${k}`, true));
+      strings(s.files, '시연 파일');
+    });
+    strings(lesson.objectives, '학습 목표'); strings(lesson.checklist, '확인 목록');
+    assert(Array.isArray(lesson.pitfalls) && lesson.pitfalls.length <= 100, '실수 목록을 확인해 주세요.');
+    lesson.pitfalls.forEach(p => { str(p.title, '실수 제목'); str(p.body, '실수 설명'); });
+    assert(Array.isArray(lesson.glossary) && lesson.glossary.length <= 100, '용어 목록을 확인해 주세요.');
+    lesson.glossary.forEach(g => { str(g.term, '용어'); str(g.definition, '용어 설명'); });
+    assert(Array.isArray(lesson.references) && lesson.references.length <= 100, '참고 문서 목록을 확인해 주세요.');
+    lesson.references.forEach(r => {
+      str(r.title, '문서 제목');
+      let url;
+      try { url = new URL(r.url); } catch { throw new Error('참고 링크 주소를 확인해 주세요.'); }
+      assert(url.protocol === 'https:' && !!url.hostname, '참고 링크는 https 주소여야 합니다.');
+    });
+    str(lesson.closing, '마무리');
   }
   return course;
 }
-
-export function readRoute(hash, course, allowEditor) {
-  const [requested, topicId, sectionId] = hash.replace(/^#\/?/, '').split('/');
-  const lesson = course.lessons.find(item => item.id === topicId) || course.lessons[0];
-  const page = ['lesson','present', ...(allowEditor ? ['editor'] : [])].includes(requested) ? requested : 'home';
-  const section = lesson.sections.find(item => item.id === sectionId) || lesson.sections[0];
-  return { page, lesson, section, intro: page === 'present' && sectionId === 'intro' };
+export function courseMinutes(course, optional = false) {
+  return course.lessons.reduce((total, l) => total + l.sections.filter(s => s.optional === optional).reduce((n, s) => n + Number(s.minutes), 0), 0);
 }
-
-export const route = (page, lesson, section = 'case') => '#/' + [page,lesson,section].join('/');
-export const storagePrefix = 'dolbeom.backend.v2.';
-export function storageGet(key, fallback) {
-  try {return JSON.parse(localStorage.getItem(storagePrefix + key)) ?? fallback;} catch {return fallback;}
+export function lessonMinutes(lesson, optional = false) {
+  return lesson.sections.filter(s => s.optional === optional).reduce((n, s) => n + Number(s.minutes), 0);
 }
-export function storageSet(key, value) {
-  try {localStorage.setItem(storagePrefix + key, JSON.stringify(value)); return true;} catch {return false;}
+export function safeRead(storage, key, fallback = null) {
+  try { const raw = storage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+}
+export function safeWrite(storage, key, value) {
+  try { storage.setItem(key, JSON.stringify(value)); return true; } catch { return false; }
 }

@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4189 --strictPort",
     "test": "node --test test/*.test.js",
+    "ui:check": "node tools/shared-ui.js",
+    "ui:update": "node tools/shared-ui.js --update",
     "check:content": "node tools/check-course.js",
     "check:dist": "node tools/check-course.js dist"
   },

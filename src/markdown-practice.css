@@ -1,0 +1,80 @@
+/* The closed dialog is a normal inline region. Only showModal() adds [open]
+   and makes it modal, so other presentation shortcuts remain available. */
+dialog.markdown-practice { display:block; position:static; width:auto; max-width:none; max-height:none; container-type: inline-size; margin: 18px 0; padding: 16px; border: 1px solid #c8d4c2; border-radius: 14px; background: #f2f6ec; color: #203349; }
+.markdown-practice-header { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
+.markdown-practice-header h3 { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 750; }
+.markdown-practice-empty { margin: 6px 0 0; font-size: 12px; line-height: 1.6; color: #435a56; }
+.markdown-practice-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-inline-start: auto; }
+.markdown-practice-actions button { min-height: 30px; padding: 4px 8px; border: 1px solid #a8bca8; border-radius: 7px; background: #fffdf5; color: #233b3c; font-size: 12px; font-weight: 700; }
+.markdown-practice-actions button:disabled { opacity: .5; }
+.markdown-practice-actions .markdown-practice-expand { background:#315e52; border-color:#315e52; color:#fffdf5; }
+.markdown-practice-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.markdown-practice-toolbar button, .markdown-practice-toolbar select, .markdown-practice-panel-actions button, .markdown-practice-file { min-height:36px; padding:6px 9px; border:1px solid #a8bca8; border-radius:6px; background:#fffdf5; color:#233b3c; font-family:inherit; font-size:12px; font-weight:600; line-height:1.3; }
+.markdown-practice-toolbar select { max-width:100%; font-size:12px; }
+/* Pretendard has no italic face. Permit a synthetic slant for the toolbar label
+   and rendered Markdown while keeping the site's global font policy intact. */
+.markdown-practice-toolbar em, .markdown-body em { font-style:italic; font-synthesis:style; }
+.markdown-practice-hint { margin:8px 0 0; color:#435a56; font-size:12px; line-height:1.6; }
+.markdown-practice-hint code { font-size:inherit; }
+.markdown-practice-indentation { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-top:9px; color:#435a56; font-size:12px; line-height:1.5; }
+.markdown-practice-indentation label { display:flex; align-items:center; gap:6px; }
+.markdown-practice-indentation select, .markdown-practice-indentation button { min-height:36px; padding:6px 9px; border:1px solid #a8bca8; border-radius:6px; background:#fffdf5; color:#233b3c; font:inherit; font-weight:600; }
+.markdown-practice-insert { margin-top:10px; padding:10px; border:1px solid #c4d1bd; border-radius:8px; background:#e9f0e3; }
+.markdown-practice-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.markdown-practice-fields label { display:flex; min-width:0; flex-direction:column; gap:4px; font-size:12px; color:#344942; }
+.markdown-practice-fields input { width:100%; min-height:36px; padding:7px 8px; border:1px solid #a8bca8; border-radius:6px; background:#fffdf7; color:#263449; box-sizing:border-box; font-size:13px; }
+.markdown-practice-panel-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:8px; }
+.markdown-practice-file { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:12px; }
+.markdown-practice-file input { max-width:100%; width:210px; font-size:12px; }
+.markdown-practice-output .markdown-body .task-list-item, .markdown-practice-output .markdown-body li:has(> input[type="checkbox"]) { list-style:none; }
+.markdown-practice-output .markdown-body input[type="checkbox"] { margin-right:6px; vertical-align:middle; accent-color:#3d7866; }
+.markdown-practice-output .markdown-body img { max-width:100%; height:auto; }
+.markdown-practice-output .markdown-body :is(td,th)[align="center"] { text-align:center; }
+.markdown-practice-output .markdown-body :is(td,th)[align="right"] { text-align:right; }
+.markdown-practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-top: 13px; }
+.markdown-practice-input, .markdown-practice-output { min-width: 0; }
+.markdown-practice-input label, .markdown-practice-output h4 { display: block; margin: 0 0 6px; color: #344942; font-size: 12px; font-weight: 700; }
+.markdown-practice-input textarea, .markdown-practice-output .markdown-body { width: 100%; height: 260px; overflow: auto; padding: 12px; border: 1px solid #becbb9; border-radius: 8px; background: #fffdf7; color: #263449; box-sizing: border-box; }
+.markdown-practice-input textarea { display: block; resize: vertical; font: 13px/1.65 Consolas, 'Malgun Gothic', monospace; }
+.markdown-practice-output .markdown-body { overflow-wrap: anywhere; font-size: 13px; line-height: 1.7; }
+.markdown-practice-output .markdown-body h1, .markdown-practice-output .markdown-body h2, .markdown-practice-output .markdown-body h3 { font-size: 1.1em; line-height: 1.4; }
+.markdown-practice-output .markdown-body :is(h4,h5,h6) { margin: 1em 0 .5em; font-weight: 700; line-height: 1.4; }
+.markdown-practice-output .markdown-body pre { max-width: 100%; overflow-x: auto; }
+.markdown-practice-status { margin: 0; font-size: 12px; line-height: 1.5; }
+.markdown-practice-status:not(:empty) { margin-top: 8px; }
+.presentation-markdown-practice { margin: 12px 0 18px; }
+.presentation-markdown-practice > summary { display: inline-block; padding: 10px 14px; border: 1px solid #a8bca8; border-radius: 7px; background: #edf3e8; color: #244d40; font-size: 14px; font-weight: 700; cursor: pointer; }
+/* The small laptop presentation viewport needs both fields visible together.
+   Leave the section's normal illustration and points intact when closed. */
+@media (min-width: 721px) {
+  .presentation-layout:has(.presentation-markdown-practice[open]) { display: block; padding-top: 0; }
+  .presentation-layout:has(.presentation-markdown-practice[open]) > .presentation-figure,
+  .presentation-layout:has(.presentation-markdown-practice[open]) .presentation-points { display: none !important; }
+  .presentation-markdown-practice[open] { margin: 0; scroll-margin-top: 0; }
+  .presentation-markdown-practice[open] .markdown-practice { margin: 8px 0; padding: 12px; }
+  .presentation-markdown-practice[open] .markdown-practice-grid { margin-top: 8px; }
+  .presentation-markdown-practice[open] .markdown-practice-input textarea,
+  .presentation-markdown-practice[open] .markdown-practice-output .markdown-body { height: clamp(160px, 28vh, 230px); }
+}
+@container (max-width: 500px) { .markdown-practice-grid { grid-template-columns: minmax(0,1fr); } .markdown-practice-input textarea, .markdown-practice-output .markdown-body { height: 210px; } }
+@container (max-width: 360px) { .markdown-practice-fields { grid-template-columns:minmax(0,1fr); } }
+@media (max-width: 720px) { .markdown-practice-actions button, .markdown-practice-toolbar button, .markdown-practice-toolbar select, .markdown-practice-panel-actions button, .markdown-practice-file, .markdown-practice-indentation button, .markdown-practice-indentation select { min-height: 44px; } .markdown-practice-input textarea, .markdown-practice-fields input { font-size: 16px; } }
+
+/* In enlarged mode the very same editor is promoted to the browser top layer;
+   its content and temporary image URLs remain intact. */
+dialog.markdown-practice.is-expanded { position:fixed; inset:0; z-index:1; display:flex; flex-direction:column; width:100%; height:100dvh; min-width:0; max-width:none; max-height:none; margin:0; padding:clamp(14px,2vw,28px); box-sizing:border-box; overflow:auto; border:0; border-radius:0; }
+.presentation-markdown-practice[open] dialog.markdown-practice.is-expanded { margin:0; padding:clamp(14px,2vw,28px); }
+dialog.markdown-practice.is-expanded::backdrop { background:rgba(24,33,42,.62); }
+.markdown-practice.is-expanded .markdown-practice-header h3 { font-size:clamp(19px,1.6vw,24px); }
+.markdown-practice.is-expanded .markdown-practice-toolbar { margin-top:10px; }
+.markdown-practice.is-expanded .markdown-practice-toolbar button, .markdown-practice.is-expanded .markdown-practice-toolbar select { min-height:40px; font-size:14px; }
+.markdown-practice.is-expanded .markdown-practice-grid { flex:1; min-height:250px; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr); gap:16px; }
+.markdown-practice.is-expanded .markdown-practice-input, .markdown-practice.is-expanded .markdown-practice-output { display:flex; min-height:0; flex-direction:column; }
+.markdown-practice.is-expanded .markdown-practice-input label, .markdown-practice.is-expanded .markdown-practice-output h4 { font-size:14px; }
+.markdown-practice.is-expanded .markdown-practice-input textarea, .markdown-practice.is-expanded .markdown-practice-output .markdown-body { flex:1; height:auto; min-height:0; max-inline-size:none; font-size:clamp(17px,1.5vw,20px); line-height:1.7; }
+@media (max-width:720px) {
+  dialog.markdown-practice.is-expanded, .presentation-markdown-practice[open] dialog.markdown-practice.is-expanded { padding:14px; }
+  .markdown-practice.is-expanded > .markdown-practice-hint { display:none; }
+  .markdown-practice.is-expanded .markdown-practice-grid { flex:none; min-height:550px; grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(2,minmax(260px,1fr)); }
+  .markdown-practice.is-expanded .markdown-practice-toolbar button, .markdown-practice.is-expanded .markdown-practice-toolbar select { min-height:44px; }
+}

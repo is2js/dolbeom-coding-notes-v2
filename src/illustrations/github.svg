@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" class="topic-art-svg topic-art-github" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="grid-github-cream" x2=".8" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f1e4c5"/></linearGradient>
+    <linearGradient id="grid-github-sage" x2=".8" y2="1"><stop stop-color="#e8efdb"/><stop offset="1" stop-color="#b8cdb4"/></linearGradient>
+    <linearGradient id="grid-github-amber" x2=".8" y2="1"><stop stop-color="#fff0c6"/><stop offset="1" stop-color="#edc783"/></linearGradient>
+    <linearGradient id="grid-github-rose" x2=".8" y2="1"><stop stop-color="#f8e3d5"/><stop offset="1" stop-color="#e8bea6"/></linearGradient>
+    <linearGradient id="grid-github-plum" x2=".8" y2="1"><stop stop-color="#f0e7f4"/><stop offset="1" stop-color="#d3c0d9"/></linearGradient>
+    <linearGradient id="grid-github-sky" x2=".8" y2="1"><stop stop-color="#ebf2df"/><stop offset="1" stop-color="#bfd5ca"/></linearGradient>
+    <linearGradient id="grid-github-night" x2=".8" y2="1"><stop stop-color="#557080"/><stop offset="1" stop-color="#293f50"/></linearGradient>
+    <filter id="grid-github-shadow" x="-.3" y="-.55" width="1.6" height="2.1"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="grid-github-contact" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <style>
+    .topic-art-github .topic-grid-packet { opacity: 0; stroke-dasharray: 4 96; animation: grid-github-transfer 5.4s linear infinite; }
+    .topic-art-github .topic-grid-glow { opacity: .66; animation: grid-github-glow 3.2s ease-in-out infinite; }
+    @keyframes grid-github-transfer {
+      0%, 5% { opacity: 0; stroke-dashoffset: 4; } 15%, 63% { opacity: .9; }
+      77%, 100% { opacity: 0; stroke-dashoffset: -96; }
+    }
+    @keyframes grid-github-glow { 0%, 100% { opacity: .3; } 45%, 61% { opacity: .88; } }
+    @media (prefers-reduced-motion: reduce) { .topic-art-github .art-motion { animation: none; } }
+  </style>
+  <g font-family="Pretendard, Malgun Gothic, system-ui, sans-serif" stroke="#34434c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="254,136.08 425.36,234 296,307.92 124.64,210" fill="#6e5f41" stroke="none" opacity=".19" filter="url(#grid-github-shadow)"/>
+    <polygon points="422,219 296,291 296,303 422,231" fill="#b09e77" stroke-width="2"/>
+    <polygon points="128,195 296,291 296,303 128,207" fill="#c9b88b" stroke-width="2"/>
+    <polygon points="254,123 422,219 296,291 128,195" fill="url(#grid-github-cream)" stroke-width="2"/>
+    <polyline points="132.2,194.7 254,125.1 417.8,218.7" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <g opacity=".2">
+    <polyline points="290.54,149.82 175.46,215.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="332.54,173.82 217.46,239.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="374.54,197.82 259.46,263.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="217.46,149.82 374.54,239.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="175.46,173.82 332.54,263.58" fill="none" stroke="#807c65" stroke-width="0.92"/>
+    </g>
+    <ellipse cx="254" cy="130.36" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="407.72" cy="218.2" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="296" cy="282.04" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="142.28" cy="194.2" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <polygon points="548,304.08 635.36,354 506,427.92 418.64,378" fill="#6e5f41" stroke="none" opacity=".19" filter="url(#grid-github-shadow)"/>
+    <polygon points="632,339 506,411 506,423 632,351" fill="#7d9983" stroke-width="2"/>
+    <polygon points="422,363 506,411 506,423 422,375" fill="#9ab194" stroke-width="2"/>
+    <polygon points="548,291 632,339 506,411 422,363" fill="url(#grid-github-sage)" stroke-width="2"/>
+    <polyline points="426.2,362.7 548,293.1 627.8,338.7" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <g opacity=".2">
+    <polyline points="584.54,317.82 469.46,383.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="511.46,317.82 584.54,359.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="469.46,341.82 542.54,383.58" fill="none" stroke="#807c65" stroke-width="0.92"/>
+    </g>
+    <ellipse cx="548" cy="298.36" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="617.72" cy="338.2" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="506" cy="402.04" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="436.28" cy="362.2" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <path d="M380,247L506,319" fill="none" stroke="#fff9e7" stroke-width="9"/>
+    <path d="M380,247L506,319" fill="none" stroke="#357b74" stroke-width="3"/>
+    <path d="M380,247L506,319" fill="none" class="art-motion topic-grid-packet" pathLength="100" stroke="#fffdf5" stroke-width="4.6" style="animation-delay:0s"/>
+    <polygon points="469.23770199487126,297.9929725684978 455.4698464554691,295.88438208048126 460.4312358390374,287.2019506592367" fill="#357b74" stroke="none"/>
+    <path d="M464,343L338,271" fill="none" stroke="#fff9e7" stroke-width="9"/>
+    <path d="M464,343L338,271" fill="none" stroke="#a36a36" stroke-width="3"/>
+    <path d="M464,343L338,271" fill="none" class="art-motion topic-grid-packet" pathLength="100" stroke="#fffdf5" stroke-width="4.6" style="animation-delay:2.05s"/>
+    <polygon points="374.76229800512874,292.0070274315022 388.5301535445309,294.11561791951874 383.5687641609626,302.7980493407633" fill="#a36a36" stroke="none"/>
+    <polygon points="246.44,150.32 373.28,222.8 291.8,269.36 164.96,196.88" fill="#4d4a34" stroke="none" opacity=".24" filter="url(#grid-github-contact)"/>
+    <polygon points="366.56,215.8 291.8,258.52 291.8,266.52 366.56,223.8" fill="#b09e77" stroke-width="1.85"/>
+    <polygon points="171.68,189.88 291.8,258.52 291.8,266.52 171.68,197.88" fill="#c9b88b" stroke-width="1.85"/>
+    <polygon points="246.44,147.16 366.56,215.8 291.8,258.52 171.68,189.88" fill="url(#grid-github-cream)" stroke-width="1.85"/>
+    <polyline points="175.88,189.58 246.44,149.26 362.36,215.5" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <g transform="matrix(.84 .48 -.84 .48 247.28 150.98)">
+    <rect x="0" y="0" width="133" height="81" fill="#fff9e8" rx="4" stroke="#b7aa8d" stroke-width="1.18"/><text x="8" y="18" fill="#357b74" font-size="13" stroke="none" font-family="Consolas, IBM Plex Mono, monospace" font-weight="600">README.md</text><polyline points="8,29 104.75999999999999,29" fill="none" stroke="#6c9277" stroke-width="2"/>
+    <polyline points="8,36 75.25999999999999,36" fill="none" stroke="#6c9277" stroke-width="2"/>
+    <polyline points="8,43 90.6,43" fill="none" stroke="#6c9277" stroke-width="2"/>
+    <polyline points="8,50 55.2,50" fill="none" stroke="#6c9277" stroke-width="2"/><circle cx="127" cy="75" r="1.8" fill="#ac9161" stroke="none"/>
+    </g>
+    <polygon points="312.36,118.51 306.9,121.63 306.9,186.63 312.36,183.51" fill="#a87a43" stroke-width="1.55"/>
+    <polygon points="188.9,54.2 306.9,121.63 306.9,186.63 188.9,119.2" fill="#bf9554" stroke-width="1.55"/>
+    <polygon points="194.36,51.08 312.36,118.51 306.9,121.63 188.9,54.2" fill="url(#grid-github-amber)" stroke-width="1.55"/>
+    <polyline points="193.1,53.9 194.36,53.18 308.16,118.21" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <g transform="matrix(1 0.5714285714285714 0 1 188.9 54.2)">
+    <rect x="0" y="0" width="118" height="65" fill="#e5cd97" rx="4" stroke-width="1.7"/><path d="M6 15H45L53 23H110V59H6Z" fill="#f4e6bc" stroke="#9d8052" stroke-width="1.6"/><text x="14" y="39" fill="#34434c" font-size="12" stroke="none" font-family="Consolas, IBM Plex Mono, monospace" font-weight="600">git-practice</text><text x="14" y="53" fill="#357b74" font-size="10" stroke="none" font-family="Consolas, IBM Plex Mono, monospace" font-weight="600">note.txt</text><circle cx="103" cy="30" r="2.5" fill="#96ad88" stroke="none"/><circle cx="103" cy="30" r="3.7" fill="#96ad88" class="art-motion topic-grid-glow" stroke="none"/>
+    </g>
+    <polygon points="542.12,286.16 636.62,340.16 509.78,412.64 415.28,358.64" fill="#4d4a34" stroke="none" opacity=".24" filter="url(#grid-github-contact)"/>
+    <polygon points="626.12,334.88 511.04,400.64 511.04,407.64 626.12,341.88" fill="#7d9983" stroke-width="1.7"/>
+    <polygon points="427.46,352.88 511.04,400.64 511.04,407.64 427.46,359.88" fill="#9ab194" stroke-width="1.7"/>
+    <polygon points="542.54,287.12 626.12,334.88 511.04,400.64 427.46,352.88" fill="url(#grid-github-sage)" stroke-width="1.7"/>
+    <polyline points="431.66,352.58 542.54,289.22 621.92,334.58" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <polygon points="613.94,252.64 510.62,311.68 510.62,393.68 613.94,334.64" fill="#7d9983" stroke-width="2.05"/>
+    <polygon points="439.64,271.12 510.62,311.68 510.62,393.68 439.64,353.12" fill="#9ab194" stroke-width="2.05"/>
+    <polygon points="542.96,212.08 613.94,252.64 510.62,311.68 439.64,271.12" fill="url(#grid-github-sage)" stroke-width="2.05"/>
+    <polyline points="443.84,270.82 542.96,214.18 609.74,252.34" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <g transform="matrix(.84 .48 -.84 .48 543.8 218.5)">
+    <rect x="0" y="0" width="69.5" height="110.00000000000001" fill="#e2ead7" stroke="#8a9e8c" stroke-width="1.2" rx="2.5"/><polyline points="8,8 59.5,8" fill="none" stroke="#819589" stroke-width="1.32"/><polyline points="8,13 59.5,13" fill="none" stroke="#819589" stroke-width="1.32"/><polyline points="8,18 59.5,18" fill="none" stroke="#819589" stroke-width="1.32"/><polyline points="8,23 59.5,23" fill="none" stroke="#819589" stroke-width="1.32"/><polyline points="8,28 59.5,28" fill="none" stroke="#819589" stroke-width="1.32"/>
+    </g>
+    <g transform="matrix(1 0.5714285714285714 0 1 439.64 271.12)">
+    <rect x="6" y="13" width="58.980000000000004" height="17" fill="#405a60" rx="2.2" stroke="#44585a" stroke-width="1.1"/><polyline points="11,19 44.980000000000004,19" fill="none" stroke="#b2c5b9" stroke-width="1.5"/><polyline points="11,24 39.980000000000004,24" fill="none" stroke="#76968a" stroke-width="1.1"/><circle cx="58.980000000000004" cy="20" r="2.5" fill="#dfba71" stroke="none"/><circle cx="58.980000000000004" cy="20" r="3.7" fill="#dfba71" class="art-motion topic-grid-glow" stroke="none"/><rect x="6" y="35.33333333333333" width="58.980000000000004" height="17" fill="#405a60" rx="2.2" stroke="#44585a" stroke-width="1.1"/><polyline points="11,41.33333333333333 44.980000000000004,41.33333333333333" fill="none" stroke="#b2c5b9" stroke-width="1.5"/><polyline points="11,46.33333333333333 39.980000000000004,46.33333333333333" fill="none" stroke="#76968a" stroke-width="1.1"/><circle cx="58.980000000000004" cy="42.33333333333333" r="2.5" fill="#aeca9e" stroke="none"/><circle cx="58.980000000000004" cy="42.33333333333333" r="3.7" fill="#aeca9e" class="art-motion topic-grid-glow" stroke="none"/><rect x="6" y="57.666666666666664" width="58.980000000000004" height="17" fill="#405a60" rx="2.2" stroke="#44585a" stroke-width="1.1"/><polyline points="11,63.666666666666664 44.980000000000004,63.666666666666664" fill="none" stroke="#b2c5b9" stroke-width="1.5"/><polyline points="11,68.66666666666666 39.980000000000004,68.66666666666666" fill="none" stroke="#76968a" stroke-width="1.1"/><circle cx="58.980000000000004" cy="64.66666666666666" r="2.5" fill="#aeca9e" stroke="none"/><circle cx="58.980000000000004" cy="64.66666666666666" r="3.7" fill="#aeca9e" class="art-motion topic-grid-glow" stroke="none"/>
+    </g>
+    <g transform="matrix(1 -0.5714285714285714 0 1 510.62 311.68)">
+    <polyline points="9,22 39,22" fill="none" stroke="#527a72" stroke-width="1.35" opacity=".72"/>
+    <polyline points="9,32 39,32" fill="none" stroke="#527a72" stroke-width="1.35" opacity=".72"/>
+    <polyline points="9,42 39,42" fill="none" stroke="#527a72" stroke-width="1.35" opacity=".72"/>
+    <polyline points="9,52 39,52" fill="none" stroke="#527a72" stroke-width="1.35" opacity=".72"/>
+    <polyline points="9,62 39,62" fill="none" stroke="#527a72" stroke-width="1.35" opacity=".72"/>
+    <polyline points="9,72 39,72" fill="none" stroke="#527a72" stroke-width="1.35" opacity=".72"/>
+    </g>
+    <g>
+    <rect x="97" y="134" width="110" height="26" fill="#fffbef" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="109" cy="147" r="2.8" fill="#357b74" stroke="none"/><text x="155" y="152" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">로컬 저장소</text>
+    </g>
+    <g>
+    <rect x="592" y="290" width="90" height="26" fill="#eef4e9" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="604" cy="303" r="2.8" fill="#357b74" stroke="none"/><text x="640" y="308" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">GitHub</text>
+    </g>
+    <g>
+    <rect x="388" y="224" width="82" height="26" fill="#edf5f1" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="400" cy="237" r="2.8" fill="#357b74" stroke="none"/><text x="432" y="242" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">origin</text>
+    </g>
+    <g>
+    <rect x="433" y="256" width="72" height="26" fill="#eef4e9" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="445" cy="269" r="2.8" fill="#357b74" stroke="none"/><text x="472" y="274" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">push</text>
+    </g>
+    <g>
+    <rect x="355.5" y="319" width="73" height="26" fill="#fff1d0" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="367.5" cy="332" r="2.8" fill="#a36a36" stroke="none"/><text x="395" y="337" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">fetch</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+/* Edition-specific ink and content. Component geometry comes from the first volume. */
+:root {
+  --paper: #e8f5ed;
+  --card: #f5fbf5;
+  --ink: #1c3340;
+  --teal: #286e63;
+  --line: #b6d0c3;
+  --muted: #60766c;
+  background: var(--paper);
+  color: #445950;
+}
+.intro-art > img {
+  aspect-ratio: 1672 / 941;
+  object-fit: contain;
+  background: #e4f3e8;
+}
+.intro-section-title p a,
+.lesson-current-note footer .lesson-lab-download {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.lesson-current-note footer { flex-wrap: wrap; gap: 6px 14px; }
+.presentation-illustration > img { width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 1100px) {
+  .intro-topic-cards { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+}
+.lesson-preview-folders > [data-topic='alpine-cards'] { --folder-ink: #285f52; --folder-fill: #b6d9c9; --folder-paper: #e2f1e8; }
+.lesson-preview-folders > [data-topic='pycharm'] { --folder-ink: #4d586c; --folder-fill: #c8d4df; --folder-paper: #e7eff4; }
+.lesson-preview-folders > [data-topic='fastapi'] { --folder-ink: #20675d; --folder-fill: #a3d7c9; --folder-paper: #dff2ed; }
+.lesson-preview-folders > [data-topic='sqlite'] { --folder-ink: #365e73; --folder-fill: #b9d4e4; --folder-paper: #e3eff5; }
+.lesson-preview-folders > [data-topic='docker'] { --folder-ink: #2e6076; --folder-fill: #adceda; --folder-paper: #e0eff2; }
+.lesson-preview-folders > [data-topic='postgres'] { --folder-ink: #555976; --folder-fill: #c8cae1; --folder-paper: #ececf6; }
+.lesson-preview-folders > [data-topic='db-tools'] { --folder-ink: #71603c; --folder-fill: #d8cba6; --folder-paper: #f1ecdc; }
+.lesson-preview-folders > [data-topic='jinja'] { --folder-ink: #715266; --folder-fill: #dcc5d4; --folder-paper: #f2e8ee; }

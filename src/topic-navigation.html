@@ -1,0 +1,21 @@
+<nav class="topic-navigation" :data-topic-navigation="route" :class="{ 'is-open': topicNavigationOpen, 'is-presentation': route === 'present' }" aria-label="전체 강의 주제" x-init="syncTopicNavigation()" @keydown.escape="if(topicNavigationOpen){$event.preventDefault();$event.stopPropagation();closeTopicNavigation(true)}" @click.outside="closeTopicNavigation()">
+  <div class="topic-navigation-heading">
+    <div class="topic-picker-anchor">
+      <button type="button" class="topic-navigation-toggle" :aria-expanded="topicNavigationOpen" :aria-controls="route + '-topic-list'" aria-haspopup="menu" @click="toggleTopicNavigation()" @keydown.arrow-down.prevent="openTopicNavigation('first')" @keydown.arrow-up.prevent="openTopicNavigation('last')">
+        <span class="topic-picker-art" aria-hidden="true" x-html="topicThumbnail(lesson.id)"></span><span class="topic-picker-copy"><small x-text="'강의 주제 · ' + String(course.lessons.findIndex(topic => topic.id === lessonId) + 1).padStart(2,'0') + ' / ' + course.lessons.length"></small><strong x-text="lesson.shortTitle"></strong></span><span class="topic-picker-chevron" :class="{'is-open':topicNavigationOpen}" aria-hidden="true" x-html="icon('chevron')"></span>
+      </button>
+      <div class="topic-dropdown" :class="{'is-open':topicNavigationOpen}" :inert="!topicNavigationOpen" :aria-hidden="!topicNavigationOpen" x-show="topicNavigationOpen" x-transition.opacity.duration.120ms>
+        <div class="topic-dropdown-heading"><strong>강의 주제</strong><span>선택하면 시작 사례로 이동합니다</span></div>
+        <ol class="topic-navigation-list" :style="'max-height:' + topicMenuHeight + 'px'" data-topic-list role="menu" aria-label="강의 주제 선택" :id="route + '-topic-list'">
+          <template x-for="(topic,index) in course.lessons" :key="topic.id"><li role="none"><button type="button" class="topic-option" :class="{'is-upcoming': isUpcomingLesson(topic.id)}" role="menuitemradio" tabindex="-1" :data-topic="topic.id" :aria-checked="topic.id === lessonId" :aria-current="topic.id === lessonId ? 'step' : null" @click="selectTopic(topic.id)" @keydown.arrow-down.prevent="focusTopicOption($event,1)" @keydown.arrow-up.prevent="focusTopicOption($event,-1)" @keydown.home.prevent="focusTopicOption($event,'first')" @keydown.end.prevent="focusTopicOption($event,'last')" @keydown.tab="closeTopicNavigation()"><span class="topic-option-art" aria-hidden="true" x-html="topicThumbnail(topic.id)"></span><span class="topic-option-copy"><strong x-text="String(topic.number).padStart(2,'0') + ' ' + topic.shortTitle"></strong><small x-text="isUpcomingLesson(topic.id) ? '다음 강의 준비 중' : topic.sections.filter(section => !section.optional).length + '개 본문 · ' + coreMinutes(topic) + '분'"></small></span><span class="topic-option-status" x-text="isUpcomingLesson(topic.id) ? '준비 중' : topic.id === lessonId ? '현재' : completed.includes(topic.id) ? '완료' : ''"></span></button></li></template>
+        </ol>
+      </div>
+    </div>
+  </div>
+</nav>
+<nav class="section-navigation" :data-section-navigation="route" aria-label="하위 주제 이동">
+  <ol class="section-slide-list" data-section-list>
+    <template x-for="(page,index) in navigationPages()" :key="page.id"><li><button type="button" class="section-slide" :class="{'is-current':page.id === navigationPageId()}" :data-page="page.id" :aria-current="page.id === navigationPageId() ? 'step' : null" :title="navigationPageTitle(page)" @click="selectNavigationPage(page.id)"><span class="section-slide-art" aria-hidden="true" x-html="navigationPageThumbnail(page)"></span><span class="section-slide-copy"><small x-text="String(index+1).padStart(2,'0') + ' · ' + navigationPagePhase(page)"></small><strong x-text="navigationPageTitle(page)"></strong></span><span class="section-slide-arrow" aria-hidden="true" x-html="icon('chevron')"></span></button></li></template>
+  </ol>
+  <div class="section-slide-controls"><button type="button" class="section-slide-previous" @click="moveNavigationPage(-1)" :disabled="navigationAtBoundary(-1)" aria-label="이전 하위 주제" x-html="icon('chevronLeft')"></button><button type="button" class="section-slide-next" @click="moveNavigationPage(1)" :disabled="navigationAtBoundary(1)" aria-label="다음 하위 주제" x-html="icon('chevron')"></button></div>
+</nav>

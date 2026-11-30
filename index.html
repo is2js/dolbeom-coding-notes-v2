@@ -1,85 +1,168 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2</title>
-<meta name="description" content="Alpine.js 강의 카드 두 장으로 시작해 FastAPI, SQLite, PostgreSQL과 Jinja2까지 이어가는 돌범의 백엔드 실습 노트.">
-<meta property="og:title" content="돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2">
-<meta property="og:description" content="같은 카드로 배우는 FastAPI와 데이터베이스. 1편 08강 다음 이야기.">
-<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://is2js.github.io/dolbeom-coding-notes-v2/">
-<meta property="og:image" content="https://is2js.github.io/dolbeom-coding-notes-v2/brand/social-preview.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#eaf6ee">
-<link rel="icon" href="./brand/book.svg" type="image/svg+xml">
-</head><body>
-<div x-data="notebook" @keydown.window="shortcut($event)" @click="handleCopy($event)">
-<a class="skip" href="#main-content" @click.prevent="focusMain()">본문으로 이동</a>
-<header class="mast" :class="{'reader-mast':page!=='home'}">
-  <a class="identity" href="#/"><img src="./brand/book.svg" width="35" height="35" alt=""><span>돌범의 강의 노트 <small>VOL. 02</small></span></a>
-  <nav aria-label="주 메뉴">
-    <a href="#/curriculum" :aria-current="homePart==='curriculum' ? 'location' : null">강의 목차</a>
-    <a href="#/instructor" class="nav-about">강사 소개</a>
-    <a class="volume-link" href="https://is2js.github.io/dolbeom-coding-notes/" target="_blank" rel="noopener">1편 <span>↗</span></a>
-    <button x-cloak x-show="ready && page!=='home'" class="nav-tool" @click="togglePresent()" :title="present?'발표 종료 (P)':'이 위치에서 발표 (P)'" x-text="present?'발표 종료 P':'발표 P'"></button>
-    <button x-cloak x-show="ready && page!=='home'" @click="fullscreen()" aria-label="전체 화면 전환 (F)" title="전체 화면 (F)" class="full-button">⛶</button>
-  </nav>
-</header>
-<p class="loading" x-show="!ready" role="status" x-text="error || '강의 노트를 여는 중입니다…'"></p>
-<template x-if="ready"><div>
-<main tabindex="-1" x-show="page==='home'" class="home">
-  <section class="hero">
-    <div class="hero-copy"><div class="folio"><i></i> BACKEND FIELD NOTES <span>/</span> VOL. 02</div>
-      <p class="byline">돌범이 풀어주는</p><h1>백엔드 <em>첫 실습</em></h1>
-      <p class="dek">브라우저에 있던 카드가 서버를 거쳐<br class="desktop-break"> 데이터베이스에 남기까지.</p>
-      <p class="hero-text">1편의 강의 카드 두 장으로 FastAPI를 열고, 데이터를 저장하고, HTML을 만들어 봅니다.</p>
-      <div class="actions"><a class="primary" :href="resumeHref"><span x-text="last?'이어서 학습하기':'09강 시작하기'"></span> <span>→</span></a><a class="text-link" href="#/curriculum">목차 보기 <span>↓</span></a></div>
-      <div class="start-resources"><a href="https://is2js.github.io/dolbeom-coding-notes/#/lesson/web/section-web-json-card" target="_blank" rel="noopener">1편 08강 카드 복습 ↗</a><a href="./practice/downloads/09-start.zip" download>시작 파일 ↓</a></div>
-    </div>
-    <figure class="hero-figure"><div class="art-index"><span>FIG. 01</span><span>DATA FLOW</span></div><img class="hero-illustration" :src="asset('art/hero.svg') + still" width="760" height="550" alt="한 장의 강의 카드가 브라우저에서 서버를 거쳐 데이터베이스로 이동하는 민트색 작업대"><figcaption><span class="signal"></span> 브라우저 <b>→</b> 서버 <b>→</b> 데이터베이스</figcaption></figure>
-  </section>
-  <div class="course-meta"><span><b>09–16</b> 강의</span><span><b x-text="totalMinutes"></b> 분 실습</span><span><b>Windows</b> · PyCharm</span><a href="./practice/preview/index.html" target="_blank" rel="noopener">완성 카드 보기 ↗</a></div>
-  <section class="syllabus block-section" id="curriculum"><div class="section-title"><div><div class="folio"><i></i> CURRICULUM</div><h2>강의 목차</h2></div><span class="small-count" x-text="course.lessons.length + '개 주제'"></span></div>
-    <div class="catalog"><template x-for="item in course.lessons" :key="item.id">
-      <a class="catalog-item" :href="url('lesson',item.id,'case')"><div class="catalog-top"><span class="chapter" x-text="'CH. ' + pad(item.number)"></span><span x-text="item.minutes + '분'"></span></div>
-      <img :src="art(item.id,'topic',true)" width="160" height="112" alt="" loading="lazy"><small x-text="stage(item)[1]"></small><h3 x-text="item.title"></h3><span class="catalog-arrow" aria-hidden="true">↗</span></a>
-    </template></div>
-  </section>
-  <section class="goals block-section"><div><div class="folio"><i></i> LEARNING OUTCOMES</div><h2>수강 후<br>할 수 있는 일</h2><a class="text-link" :href="url('present','alpine-cards','intro')">강의 목표 발표하기 ↗</a></div>
-    <ol><template x-for="(goal,i) in outcomes" :key="goal[0]"><li><span class="goal-n" x-text="pad(i+1)"></span><div><strong x-text="goal[0]"></strong><p x-text="goal[1]"></p></div></li></template></ol>
-  </section>
-  <div class="profile-panel"><img class="profile-photo" src="./brand/portrait-bright.png" alt="강사 돌범" loading="lazy" width="104" height="116"><div id="profile-slot"></div></div>
-</main>
-<template x-if="page!=='home'"><main tabindex="-1" class="reader" :class="{'is-present':present,'is-edit':page==='editor'}">
-  <div class="reader-head"><div><a href="#/">강의 노트 2</a><span>/</span><strong x-text="pad(lesson.number)+'강 · '+stage(lesson)[1]"></strong></div>
-    <div class="reader-tools"><button x-show="canEdit && !present" @click="edit()" x-text="page==='editor'?'본문 보기':'강의 편집'"></button><small x-text="'업데이트 '+updated"></small></div></div>
-  <div class="reader-grid" :class="{'nav-closed':!navOpen}">
-    <aside class="toc" x-show="navOpen && !present"><div class="side-head"><b>강의 목차</b><button @click="navOpen=false" aria-label="목차 닫기">×</button></div>
-      <div class="progress-caption"><span>학습 진행</span><b x-text="completedCount+'/'+sectionCount"></b></div><progress :value="completedCount" :max="sectionCount"></progress>
-      <template x-for="item in course.lessons" :key="item.id"><div class="topic-group" :class="{'active':lesson.id===item.id}">
-        <button class="topic-title" @click="openTopic=openTopic===item.id?'':item.id" :aria-expanded="openTopic===item.id"><span x-text="pad(item.number)"></span><b x-text="stage(item)[1]"></b><i x-text="openTopic===item.id?'−':'+'"></i></button>
-        <div x-show="openTopic===item.id"><template x-for="s in item.sections" :key="s.id"><a class="sub-link" :href="url(page,item.id,s.id)" :aria-current="lesson.id===item.id && section.id===s.id?'page':null"><span x-text="done[item.id+'/'+s.id]?'✓':'·'"></span><span x-text="s.title"></span></a></template></div>
-      </div></template>
-      <button class="reset" @click="resetProgress()" x-show="completedCount">진도 초기화</button>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e8f5ed" />
+  <meta name="description" content="돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2. Alpine.js 강의 카드로 FastAPI, SQLite, PostgreSQL과 Jinja2를 배우는 백엔드 실습 강의입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://is2js.github.io/dolbeom-coding-notes-v2/" />
+  <meta property="og:title" content="돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2" />
+  <meta property="og:description" content="Alpine.js 강의 카드로 FastAPI, SQLite, PostgreSQL과 Jinja2를 배우는 백엔드 실습 강의입니다." />
+  <meta property="og:image" content="https://is2js.github.io/dolbeom-coding-notes-v2/brand/social-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="돌범과 브라우저·서버·데이터베이스가 놓인 민트색 백엔드 작업실" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2" />
+  <meta name="twitter:description" content="Alpine.js 강의 카드로 FastAPI, SQLite, PostgreSQL과 Jinja2를 배우는 백엔드 실습 강의입니다." />
+  <meta name="twitter:image" content="https://is2js.github.io/dolbeom-coding-notes-v2/brand/social-preview.png" />
+  <title>돌범이 풀어주는 백엔드 첫 실습 · 강의 노트 2</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/branding/portrait-favicon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app" x-data="courseApp" @click="copyCodeFromEvent($event)" @resize.window.debounce.80ms="fitPreviewOutline()" :class="{ 'is-presenting': route === 'present', 'is-learning-flow': route === 'learn', 'is-intro': route === 'home', 'is-design-preview': designPreview, 'is-preview-outline-open': previewOutlineActive && previewOutlineOpen }" x-cloak>
+    <a class="skip-link" :inert="previewOutlineOverlay" :href="route === 'present' ? '#presentation-main' : route === 'editor' ? '#editor-title' : route === 'home' ? '#intro-main' : '#lesson-main'" @click.prevent="focusMain()">본문으로 바로가기</a>
+    <aside class="rail" aria-label="주 메뉴" x-show="route !== 'present'">
+      <button class="rail-toggle" x-show="!previewOutlineActive" @click="drawer = !drawer" :aria-expanded="drawer" aria-label="전체 목차 열기" x-html="workspaceIcon('toggle')"></button>
+      <button type="button" class="rail-preview-toggle" x-ref="previewOutlineToggle" x-show="previewOutlineActive && !previewOutlineOpen" :aria-expanded="previewOutlineOpen" aria-controls="preview-outline-panel" title="메뉴" @click="togglePreviewOutline()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><path d="M3 11h18m-14 4h5"/></svg>
+        <span>메뉴</span>
+      </button>
+      <nav class="rail-links" x-show="!previewOutlineActive">
+        <button @click="goIntro()" :class="{active: route === 'home'}" aria-label="소개 홈" title="소개 홈" x-html="workspaceIcon('overview')"></button>
+        <button @click="drawer = !drawer" :class="{active: drawer}" aria-label="전체 목차" title="전체 목차" x-html="workspaceIcon('outline')"></button>
+        <button @click="route !== 'learn' ? goHome() : view = 'map'" :class="{active: route === 'learn' && view === 'map'}" aria-label="설명 그림" title="설명 그림" x-html="workspaceIcon('concept')"></button>
+        <button @click="route !== 'learn' ? goHome('demo') : showLearningDemo()" :class="{active: route === 'learn' && view === 'demo'}" aria-label="관련 예제" title="관련 예제" x-html="workspaceIcon('practice')"></button>
+      </nav>
+      <div class="rail-signature" x-show="!previewOutlineActive"><span>A FIELD GUIDE BY</span><strong>돌범 / DOLBEOM</strong><span class="signature-mark" aria-hidden="true" x-html="workspaceIcon('mark')"></span></div>
+      <div class="preview-outline-backdrop" x-show="previewOutlineOverlay" aria-hidden="true" @click="closePreviewOutline(true)"></div>
+      <template x-if="previewOutlineActive">
+        <nav id="preview-outline-panel" class="lesson-preview-outline" aria-labelledby="preview-outline-title" x-show="previewOutlineOpen" x-data="{ expandedTopic: lessonId }"
+          x-init="$watch('lessonId', id => { expandedTopic = id })" x-effect="if (route === 'learn' && previewOutlineOpen && expandedTopic === lessonId && learningPageId) revealPreviewSection($el)" @keydown.escape.window="if (previewOutlineActive && previewOutlineOpen && !$event.defaultPrevented && !document.querySelector('dialog[open]') && !topicNavigationOpen && !drawer) closePreviewOutline(true)">
+          <div class="lesson-preview-outline-heading">
+            <div>
+              <h2 id="preview-outline-title">메뉴</h2>
+            </div>
+            <button type="button" class="lesson-preview-outline-close" aria-label="메뉴 닫기" @click="closePreviewOutline(true)" x-html="icon('close')"></button>
+          </div>
+          <ul class="lesson-preview-shortcuts" aria-label="코스 도구">
+            <li><button type="button" :aria-current="route === 'home' ? 'page' : null" @click="runPreviewMenuAction(() => goIntro())"><span aria-hidden="true" x-html="workspaceIcon('overview')"></span>소개 홈</button></li>
+          </ul>
+          <div class="lesson-preview-outline-topics">
+            <h3 class="lesson-preview-topics-title"><span>강의 목차</span><small x-text="course.lessons.length + '개 주제'"></small></h3>
+            <ol class="lesson-preview-folders">
+              <template x-for="(topic, index) in course.lessons" :key="topic.id">
+                <li :data-topic="topic.id">
+                  <button type="button" class="lesson-preview-folder" :class="{ 'is-current-topic': route === 'learn' && topic.id === lessonId, 'is-upcoming': isUpcomingLesson(topic.id) }"
+                    :aria-current="route === 'learn' && topic.id === lessonId ? 'location' : null" :aria-expanded="expandedTopic === topic.id" :aria-controls="'preview-folder-' + topic.id"
+                    @click="isUpcomingLesson(topic.id) ? showLesson(topic.id) : expandedTopic = expandedTopic === topic.id ? null : topic.id">
+                    <span class="lesson-preview-folder-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5A1.5 1.5 0 0 1 4 5h5l2 2h9a1.5 1.5 0 0 1 1.5 1.5V17a2 2 0 0 1-2 2H4.5a2 2 0 0 1-2-2Z" fill="var(--folder-fill)"/><path d="M3 10h18m-14 5h4"/></svg>
+                    </span>
+                    <span class="lesson-preview-folder-label"><small x-text="String(topic.number).padStart(2, '0') + (isUpcomingLesson(topic.id) ? ' · 다음 강의 준비 중' : ' · ' + coreMinutes(topic) + '분')"></small><strong x-text="topic.shortTitle"></strong></span>
+                    <span class="lesson-preview-chevron" aria-hidden="true" x-html="icon('chevron')"></span>
+                  </button>
+                  <div :id="'preview-folder-' + topic.id" x-show="expandedTopic === topic.id && !isUpcomingLesson(topic.id)">
+                    <template x-if="expandedTopic === topic.id && !isUpcomingLesson(topic.id)">
+                      <ol class="lesson-preview-sections">
+                        <template x-for="page in previewPagesFor(topic)" :key="page.id">
+                          <li>
+                            <a :href="previewPageAddress(topic.id, page.id)" :aria-current="route === 'learn' && topic.id === lessonId && page.id === learningPageId ? 'step' : null" @click="selectPreviewSection($event, topic.id, page.id)">
+                              <svg class="lesson-preview-section-marker" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2.5h-5v11h7v-9zM9.5 2.5v2h2"/><path d="M6 7.5h4m-4 2h4"/></svg>
+                              <span x-text="navigationPageTitle(page)"></span>
+                              <span class="lesson-preview-current-label" x-show="route === 'learn' && topic.id === lessonId && page.id === learningPageId" aria-hidden="true">현재</span>
+                            </a>
+                          </li>
+                        </template>
+                      </ol>
+                    </template>
+                  </div>
+                </li>
+              </template>
+            </ol>
+          </div>
+          <div class="lesson-preview-progress-panel">
+          <details class="lesson-preview-progress" open>
+            <summary><strong class="lesson-preview-progress-title">진행</strong><span class="lesson-preview-progress-total" aria-live="polite" x-text="previewProgressCompleted + ' / ' + availableLessonCount + ' 주제 완료'"></span></summary>
+            <div class="lesson-preview-progress-detail">
+              <div class="lesson-preview-progress-meter">
+                <p class="lesson-preview-progress-meta"><span>전체 주제 완료율</span><strong x-text="previewProgressPercent + '%'"></strong></p>
+                <progress :value="previewProgressCompleted" :max="availableLessonCount" aria-label="현재 강의 주제 완료율"></progress>
+              </div>
+              <p class="lesson-preview-progress-meta" x-show="route === 'learn'"><span>현재 주제 내 위치</span><strong x-text="(learningPageIndex + 1) + ' / ' + learningPages.length"></strong></p>
+              <p class="lesson-preview-progress-caption">주제별로 열어 본 절</p>
+              <ol class="lesson-preview-progress-lessons" aria-label="주제별 열어 본 절 수" tabindex="0">
+                <template x-for="topic in previewTopicProgress" :key="topic.id">
+                  <li>
+                    <span class="lesson-preview-topic-gauge" :class="{ 'is-done': topic.complete }" aria-hidden="true"><span :style="{ width: topic.percent + '%' }"></span></span>
+                    <span class="lesson-preview-progress-topic" x-text="topic.title"></span>
+                    <span class="lesson-preview-progress-status" :class="{ 'is-done': topic.complete }" x-text="topic.complete ? '완료' : topic.count + ' / ' + topic.total"></span>
+                  </li>
+                </template>
+              </ol>
+            </div>
+          </details>
+          <button type="button" class="lesson-preview-progress-reset" :disabled="!hasLearningProgress" @click="$refs.progressResetDialog.showModal()" aria-label="학습 진행 초기화" title="이 브라우저의 학습 진행 기록 초기화">초기화</button>
+          </div>
+        </nav>
+      </template>
     </aside>
-    <div class="reader-main">
-      <div class="reader-controls"><button x-show="!present" @click="navOpen=!navOpen" :aria-expanded="navOpen">☰ 목차</button>
-        <label><span class="sr">주제 선택</span><select aria-label="주제 선택" @change="navigate(page,$event.target.value,'case')"><template x-for="item in course.lessons" :key="item.id"><option :value="item.id" :selected="lesson.id===item.id" x-text="pad(item.number)+' · '+stage(item)[1]"></option></template></select></label>
-        <label class="section-select"><span class="sr">소주제 선택</span><select aria-label="소주제 선택" @change="navigate(page,lesson.id,$event.target.value)"><template x-for="(s,i) in lesson.sections" :key="lesson.id+s.id"><option :value="s.id" :selected="s.id===section.id" x-text="(i+1)+' · '+s.title"></option></template></select></label>
-        <button class="arrow" @click="move(-1)" :disabled="atStart" aria-label="이전 소주제">←</button><button class="arrow" @click="move(1)" :disabled="atEnd" aria-label="다음 소주제">→</button></div>
-      <nav class="sub-strip" aria-label="소주제 바로가기" x-show="!intro && !present && page!=='editor'"><template x-for="(s,i) in lesson.sections" :key="lesson.id+'/'+s.id"><a :href="url('lesson',lesson.id,s.id)" :aria-current="s.id===section.id?'step':null"><img :src="art(lesson.id,s.id,true)" width="50" height="35" alt=""><span><small x-text="pad(i+1)"></small><b x-text="s.title"></b></span></a></template></nav>
-      <template x-if="intro"><section class="intro-slide"><div class="folio"><i></i> VOL. 02 · 강의 목표</div><h1>수강 후 할 수 있는 일</h1><ol><template x-for="goal in outcomes" :key="goal[0]"><li><strong x-text="goal[0]"></strong> <span x-text="goal[1]"></span></li></template></ol><button class="primary" @click="move(1)">첫 사례로 →</button></section></template>
-      <template x-if="!intro"><div>
-      <div class="reader-title"><div class="folio"><i></i><span x-text="'CH. '+pad(lesson.number)+' / '+stage(lesson)[1]"></span><span x-text="(sectionIndex+1)+' / '+lesson.sections.length"></span></div><h1 x-text="section.title"></h1></div>
-      <template x-if="page!=='editor'"><div>
-        <div class="reading-columns"><figure class="plate"><button class="art-hit" @click="zoom()" aria-label="설명 그림 크게 보기"><img :src="art(lesson.id,section.id)+still" width="760" height="550" :alt="section.title+' 설명 그림'"></button>
-          <figcaption><span x-text="stage(lesson)[1]"></span><button @click="pause()" x-text="paused?'그림 재생':'움직임 멈춤'"></button><button @click="zoom()">확대 ⤢</button></figcaption></figure>
-          <article class="copy-col"><template x-if="present"><div><ul class="slide-points"><template x-for="point in section.points" :key="point"><li x-html="md(point)"></li></template></ul><div class="prose" x-html="codes(section.body)"></div></div></template>
-          <template x-if="!present"><div class="prose" x-html="md(section.body)"></div></template></article></div>
-        <footer class="step-foot"><a :href="zip(true)" download>시작 파일 ↓</a><a :href="zip()" download>단계 완성본 ↓</a><button @click="toggleDone()" :aria-pressed="isDone" x-text="isDone?'✓ 학습 완료':'학습 완료 표시'"></button><button x-show="!atEnd" @click="move(1)">다음 소주제 →</button><a x-show="atEnd" href="#/curriculum">전체 목차 ↑</a></footer>
-      </div></template>
-      <template x-if="page==='editor'"><section class="editor"><form @submit.prevent="saveNow()"><label>주제 제목<input x-model="lesson.title" @input.debounce.300ms="draftChanged()"></label><label>소주제 제목<input x-model="section.title" @input.debounce.300ms="draftChanged()"></label><label>마크다운 본문<textarea x-model="section.body" @input="draftChanged()" rows="17"></textarea></label><label>발표 요점 · 한 줄에 하나<textarea :value="section.points.join('\n')" @input="section.points=$event.target.value.split('\n');draftChanged()" rows="4"></textarea></label><button class="primary" type="submit">원본에 저장</button><p role="status" x-text="syncState.message"></p><div x-show="syncState.conflict"><button type="button" @click="useFile()">파일 내용 불러오기</button><button type="button" @click="keepDraft()">내 초안 반영</button></div></form><div class="prose" x-html="md(section.body)"></div></section></template>
-      </div></template>
-    </div></div>
-</main></template>
-<footer class="site-foot"><div><img src="./brand/book.svg" width="22" height="22" alt=""> 돌범의 강의 노트 <small>VOL. 02</small></div><a href="https://is2js.github.io/dolbeom-coding-notes/" target="_blank" rel="noopener">1편 강의 노트 ↗</a></footer>
-<dialog id="zoom-view" @click="if($event.target===$el) $el.close()"><div class="zoom-bar"><b x-text="section?.title"></b><button @click="zoomNative=!zoomNative" x-text="zoomNative?'화면 맞춤':'원본 크기'"></button><button @click="$el.closest('dialog').close()" aria-label="그림 확대 닫기">닫기 ×</button></div><div class="zoom-scroll" :class="{'native':zoomNative}"><img :src="zoomSrc" :alt="section?.title"></div></dialog>
-</div></template>
-</div><script type="module" src="/src/main.js"></script></body></html>
+
+    <div class="workspace" :inert="previewOutlineOverlay" x-show="route !== 'present'">
+      <div class="site-update-bar">
+        <div class="topic-navigation-actions site-lesson-actions" x-show="route === 'learn' && course && !loading" role="group" aria-label="발표 화면 설정">
+          <button type="button" class="topic-presentation-entry" @click="openPresentation(lessonId,learningPageId)" aria-label="현재 위치에서 발표 모드 열기 (P)" aria-keyshortcuts="P" title="발표 모드 단축키: P"><span x-html="icon('play')"></span><span>이 위치에서 발표 <kbd>P</kbd></span></button>
+          <button type="button" class="topic-presentation-entry" @click="togglePresentationFullscreen()" :aria-label="fullscreenActive ? '전체화면 해제 (F)' : '전체화면 (F)'" :aria-pressed="fullscreenActive" aria-keyshortcuts="F" title="전체화면 켜기·끄기: F"><span x-html="icon(fullscreenActive ? 'close' : 'expand')"></span><span><span x-text="fullscreenActive ? '전체화면 해제' : '전체화면'"></span> <kbd>F</kbd></span></button>
+        </div>
+        <p class="site-update" title="현재 사이트를 빌드한 시각 · 한국 표준시"><span>업데이트</span><time :datetime="siteUpdatedAt" x-text="siteUpdatedLabel"></time></p>
+      </div>
+      <header class="masthead" x-show="route !== 'editor'">
+        <a class="brand" href="./" @click.prevent="goIntro()" aria-label="돌범이 풀어주는 코딩 강의 홈">
+          <img class="brand-portrait" src="./brand/portrait-bright.png" width="1106" height="1422" alt="" />
+          <span><span class="brand-kicker">돌범이 풀어주는</span><h1>백엔드 첫 실습 · 강의 노트 2</h1><span class="brand-subtitle">EXPLORE · UNDERSTAND · BUILD</span></span>
+        </a>
+        <div class="course-meter" x-show="course">
+          <span class="meter-icon" x-html="icon('book')"></span>
+          <div><span class="eyebrow">BACKEND ESSENTIALS</span><div class="meter-row"><div class="meter-track" role="progressbar" :aria-valuenow="previewProgressCompleted" aria-valuemin="0" :aria-valuemax="availableLessonCount" aria-label="완료한 강의"><i :style="'width:' + previewProgressPercent + '%'"></i></div><b x-text="previewProgressCompleted + '/' + availableLessonCount"></b></div></div>
+          <div class="course-time"><b x-text="course ? totalMinutes + ' MIN' : '— MIN'"></b><span x-text="availableLessonCount + ' LESSONS · WINDOWS'"></span></div>
+        </div>
+      </header>
+
+      <div x-show="loading" class="loading-state"><span class="loading-mark">&lt; / &gt;</span><p>작업실을 준비하고 있습니다.</p></div>
+      <div x-show="error" class="error-state" role="alert"><h2>강의 파일을 불러오지 못했습니다.</h2><p x-text="error"></p><button class="solid-button" @click="location.reload()">다시 불러오기</button></div>
+
+      <template id="intro-template" x-if="course && !loading && route === 'home'"></template>
+      <template id="learning-template" x-if="course && !loading && route === 'learn'"></template>
+
+      <section id="editor-host" x-show="course && route==='editor' && !loading"></section>
+      <footer class="page-footer"><span>돌범이 풀어주는 코딩 강의 <i>© 2026</i></span><span><span class="status-dot"></span><span x-text="hasDraft?'이 브라우저의 편집본 사용 중':'A LITTLE KNOWLEDGE. A LOT MORE POSSIBILITIES.'"></span></span><a class="zoom-background-link" href="https://is2js.github.io/dolbeom-coding-notes/" target="_blank" rel="noopener noreferrer">1편 강의 노트 ↗</a><a class="zoom-background-link" href="./assets/branding/zoom-background-a.png" download="dolbeom-zoom-background.png">Zoom 배경 다운로드 ↓</a></footer>
+    </div>
+
+    <section id="presentation-host"></section>
+    <div id="art-viewer-host"></div>
+    <dialog class="progress-reset-dialog" x-ref="progressResetDialog" aria-labelledby="progress-reset-title" aria-describedby="progress-reset-copy">
+      <form method="dialog">
+        <h2 id="progress-reset-title">학습 진행을 초기화할까요?</h2>
+        <p id="progress-reset-copy">이 브라우저의 주제 완료 표시와 열어 본 절 기록이 지워집니다.</p>
+        <div>
+          <button type="submit" autofocus>취소</button>
+          <button type="button" @click="resetLearningProgress(); $refs.progressResetDialog.close()">초기화</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div x-show="drawer" class="drawer-backdrop" @click.self="drawer=false" @keydown.escape.window="drawer=false" x-transition.opacity><aside class="contents-drawer" aria-label="전체 목차"><div class="drawer-header"><span class="eyebrow">YOUR LEARNING PATH</span><button @click="drawer=false" aria-label="목차 닫기" x-html="icon('close')"></button></div><h2>차근차근, 내 것으로.</h2><p x-text="'카드 데이터의 흐름을 따라가는 ' + availableLessonCount + '개의 주제.'"></p><template x-for="(l,i) in (course?.lessons || [])" :key="l.id"><button class="drawer-lesson" :class="{'is-upcoming':isUpcomingLesson(l.id)}" @click="showLesson(l.id);drawer=false" :aria-current="l.id===lessonId?'step':null"><span x-text="String(l.number).padStart(2,'0')"></span><div><b x-text="l.shortTitle"></b><small x-text="isUpcomingLesson(l.id) ? '다음 강의 준비 중' : coreMinutes(l)+'분 · '+l.sections.filter(s=>!s.optional).length+'개 절'"></small></div><span x-html="icon(completed.includes(l.id)?'check':'arrow')"></span></button></template><div class="drawer-note"><span x-html="icon('bulb')"></span>모든 강의는 사례로 시작합니다.<br>위에서부터 순서대로 이어 가 보세요.</div></aside></div>
+
+    <dialog x-ref="reader" class="reader-dialog" @close="readerOpen=false" @click="if($event.target===$el)readerOpen=false" @keydown.escape="readerOpen=false">
+      <template x-if="course"><div class="reader-layout"><header><div class="reader-header-brand"><img src="./brand/portrait-bright.png" width="1106" height="1422" alt="" /><div><span class="eyebrow" x-text="'LESSON '+String(lesson.number).padStart(2,'0')+' / '+lessonDuration+' MIN'"></span><h2 x-text="lesson.title"></h2></div></div><button @click="readerOpen=false" aria-label="강의노트 닫기" x-html="icon('close')"></button></header><div class="reader-columns"><nav aria-label="본문 절 목록"><button @click="scrollReader('reader-case')">오늘의 개발 사례</button><template x-for="s in lesson.sections" :key="s.id"><button @click="scrollReader('section-'+s.id)"><span x-text="s.title"></span><small x-text="(s.optional?'보충 · ':'')+s.minutes+'분'"></small></button></template><button @click="scrollReader('reader-glossary')">용어와 참고 문서</button></nav><article class="reader-article" x-ref="readerArticle"><div id="reader-case" class="reader-case"><span class="case-label" x-show="!caseRepositoryUrl" x-text="lesson.case.kind==='example'?'수업용 실습 사례':'돌범의 실제 개발 사례'"></span><div class="reader-edit-heading"><h3 x-text="lesson.case.title"></h3></div><a class="lesson-current-cue case-repository-link" x-show="caseRepositoryUrl" :href="caseRepositoryUrl" target="_blank" rel="noopener noreferrer">실습 프로젝트 열기 <span aria-hidden="true">↗</span></a><blockquote class="case-markdown" @click="openCaseImageFromEvent($event)" x-html="renderCourseCaseMarkdown(lesson.case.body)"></blockquote><p x-text="lesson.case.question"></p></div><template x-for="s in lesson.sections" :key="s.id"><section :id="'section-'+s.id" class="reader-section"><div class="reader-section-heading"><span class="eyebrow" x-text="s.optional?'OPTIONAL / 보충 설명':'LECTURE NOTES / 본편'"></span><span x-text="s.minutes+'분'"></span></div><div class="reader-edit-heading"><h3 x-text="s.title"></h3></div><template x-if="sectionIllustrationId(s, lesson.id) !== lesson.id"><div class="reader-diagram workbench-illustration" :class="illustrationPaused || prefersReducedMotion || !artPageVisible || !readerOpen ? 'is-motion-paused' : ''" role="img" :aria-label="illustrationDescription(sectionIllustrationId(s, lesson.id))" x-html="lessonIllustration(sectionIllustrationId(s, lesson.id))"></div></template><div class="markdown-body" :class="{'lesson-guide-images': s.id === 'tools-vscode-setup'}" @click="if (s.id === 'tools-vscode-setup') openCaseImageFromEvent($event)" x-html="s.id === 'tools-vscode-setup' ? renderCourseCaseMarkdown(s.body) : markdown(s.body)"></div></section></template><section id="reader-glossary" class="reader-section"><span class="eyebrow">KEEP THESE IN YOUR TOOLBOX</span><h3>용어와 참고 문서</h3><dl class="glossary-list"><template x-for="(g,glossaryIndex) in lesson.glossary" :key="glossaryIndex"><div><dt x-text="g.term"></dt><dd x-text="g.definition"></dd></div></template></dl><div class="reference-list"><template x-for="(r,referenceIndex) in lesson.references" :key="referenceIndex"><a :href="r.url" target="_blank" rel="noopener noreferrer"><span x-text="r.title"></span> ↗</a></template></div></section><button class="complete-button" @click="toggleComplete()" x-text="isComplete?'학습 완료 표시 취소':'이 강의 학습 완료'"></button></article></div></div></template>
+    </dialog>
+    <div class="toast" x-show="toast" x-transition role="status" x-text="toast"></div>
+  </div>
+  <noscript><p style="padding:40px">이 강의노트는 JavaScript를 켠 브라우저에서 사용할 수 있습니다.</p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

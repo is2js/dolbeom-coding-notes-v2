@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 550" class="topic-art-svg topic-art-git" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="grid-git-cream" x2=".8" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f1e4c5"/></linearGradient>
+    <linearGradient id="grid-git-sage" x2=".8" y2="1"><stop stop-color="#e8efdb"/><stop offset="1" stop-color="#b8cdb4"/></linearGradient>
+    <linearGradient id="grid-git-amber" x2=".8" y2="1"><stop stop-color="#fff0c6"/><stop offset="1" stop-color="#edc783"/></linearGradient>
+    <linearGradient id="grid-git-rose" x2=".8" y2="1"><stop stop-color="#f8e3d5"/><stop offset="1" stop-color="#e8bea6"/></linearGradient>
+    <linearGradient id="grid-git-plum" x2=".8" y2="1"><stop stop-color="#f0e7f4"/><stop offset="1" stop-color="#d3c0d9"/></linearGradient>
+    <linearGradient id="grid-git-sky" x2=".8" y2="1"><stop stop-color="#ebf2df"/><stop offset="1" stop-color="#bfd5ca"/></linearGradient>
+    <linearGradient id="grid-git-night" x2=".8" y2="1"><stop stop-color="#557080"/><stop offset="1" stop-color="#293f50"/></linearGradient>
+    <filter id="grid-git-shadow" x="-.3" y="-.55" width="1.6" height="2.1"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="grid-git-contact" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="4"/></filter>
+  </defs>
+  <style>
+    .topic-art-git .topic-grid-packet { opacity: 0; stroke-dasharray: 4 96; animation: grid-git-transfer 5.4s linear infinite; }
+    .topic-art-git .topic-grid-glow { opacity: .66; animation: grid-git-glow 3.2s ease-in-out infinite; }
+    @keyframes grid-git-transfer {
+      0%, 5% { opacity: 0; stroke-dashoffset: 4; } 15%, 63% { opacity: .9; }
+      77%, 100% { opacity: 0; stroke-dashoffset: -96; }
+    }
+    @keyframes grid-git-glow { 0%, 100% { opacity: .3; } 45%, 61% { opacity: .88; } }
+    @media (prefers-reduced-motion: reduce) { .topic-art-git .art-motion { animation: none; } }
+  </style>
+  <g font-family="Pretendard, Malgun Gothic, system-ui, sans-serif" stroke="#34434c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="338,184.08 593.36,330 422,427.92 166.64,282" fill="#6e5f41" stroke="none" opacity=".19" filter="url(#grid-git-shadow)"/>
+    <polygon points="590,315 422,411 422,423 590,327" fill="#b09e77" stroke-width="2"/>
+    <polygon points="170,267 422,411 422,423 170,279" fill="#c9b88b" stroke-width="2"/>
+    <polygon points="338,171 590,315 422,411 170,267" fill="url(#grid-git-cream)" stroke-width="2"/>
+    <polyline points="174.2,266.7 338,173.1 585.8,314.7" fill="none" stroke="#fffdf4" stroke-width="1.25" opacity=".72"/>
+    <g opacity=".2">
+    <polyline points="374.54,197.82 217.46,287.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="416.54,221.82 259.46,311.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="458.54,245.82 301.46,335.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="500.54,269.82 343.46,359.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="542.54,293.82 385.46,383.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="301.46,197.82 542.54,335.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="259.46,221.82 500.54,359.58" fill="none" stroke="#807c65" stroke-width="0.92"/><polyline points="217.46,245.82 458.54,383.58" fill="none" stroke="#807c65" stroke-width="0.92"/>
+    </g>
+    <ellipse cx="338" cy="178.36" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="575.72" cy="314.2" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="422" cy="402.04" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <ellipse cx="184.28" cy="266.2" rx="2.2" ry="1.32" fill="#867556" stroke="none" opacity=".48"/>
+    <path d="M338,219L506,315" fill="none" stroke="#e8edda" stroke-width="9"/>
+    <path d="M338,219L506,315" fill="none" stroke="#527d66" stroke-width="3"/>
+    <path d="M338,219L506,315" fill="none" class="art-motion topic-grid-packet" pathLength="100" stroke="#fffdf5" stroke-width="4.6" style="animation-delay:0s"/>
+    <polygon points="434.79770199487126,274.31297256849786 421.0298464554691,272.2043820804813 425.9912358390374,263.5219506592367" fill="#527d66" stroke="none"/>
+    <path d="M338,219L254,267L422,363L506,315" fill="none" stroke="#fff9e7" stroke-width="9.2"/>
+    <path d="M338,219L254,267L422,363L506,315" fill="none" stroke="#9f7436" stroke-width="3.2"/>
+    <path d="M338,219L254,267L422,363L506,315" fill="none" class="art-motion topic-grid-packet" pathLength="100" stroke="#fffdf5" stroke-width="4.800000000000001" style="animation-delay:0.92s"/>
+    <polygon points="357.51770199487123,326.15297256849783 343.7498464554691,324.0443820804813 348.7112358390374,315.3619506592367" fill="#9f7436" stroke="none"/>
+    <path d="M303 200v19a35 20 0 0 0 70 0v-19Z" fill="#a87a43" stroke-width="1.65"/>
+    <path d="M306 218a32 18 0 0 0 64 0" fill="none" stroke="#bf9554" stroke-width="1.65"/>
+    <ellipse cx="338" cy="200" rx="35" ry="20" fill="url(#grid-git-amber)" stroke-width="1.7"/>
+    <ellipse cx="338" cy="200" rx="29" ry="17" fill="none" stroke="#f9f2da" stroke-width="1.1" opacity=".82"/>
+    <ellipse cx="338" cy="200" rx="4" ry="2.25" fill="#927955" stroke="none"/>
+    <path d="M392 246v21a30 17.14 0 0 0 60 0v-21Z" fill="#7d9983" stroke-width="1.65"/>
+    <path d="M395 266a27 15.14 0 0 0 54 0" fill="none" stroke="#9ab194" stroke-width="1.65"/>
+    <ellipse cx="422" cy="246" rx="30" ry="17.14" fill="url(#grid-git-sage)" stroke-width="1.7"/>
+    <ellipse cx="422" cy="246" rx="24" ry="14.14" fill="none" stroke="#f9f2da" stroke-width="1.1" opacity=".82"/>
+    <ellipse cx="422" cy="246" rx="4" ry="2.25" fill="#927955" stroke="none"/>
+    <path d="M226 248v19a28 16 0 0 0 56 0v-19Z" fill="#a87a43" stroke-width="1.65"/>
+    <path d="M229 266a25 14 0 0 0 50 0" fill="none" stroke="#bf9554" stroke-width="1.65"/>
+    <ellipse cx="254" cy="248" rx="28" ry="16" fill="url(#grid-git-amber)" stroke-width="1.7"/>
+    <ellipse cx="254" cy="248" rx="22" ry="13" fill="none" stroke="#f9f2da" stroke-width="1.1" opacity=".82"/>
+    <ellipse cx="254" cy="248" rx="4" ry="2.25" fill="#927955" stroke="none"/>
+    <path d="M349 318v21a31 17.71 0 0 0 62 0v-21Z" fill="#a87a43" stroke-width="1.65"/>
+    <path d="M352 338a28 15.71 0 0 0 56 0" fill="none" stroke="#bf9554" stroke-width="1.65"/>
+    <ellipse cx="380" cy="318" rx="31" ry="17.71" fill="url(#grid-git-amber)" stroke-width="1.7"/>
+    <ellipse cx="380" cy="318" rx="25" ry="14.71" fill="none" stroke="#f9f2da" stroke-width="1.1" opacity=".82"/>
+    <ellipse cx="380" cy="318" rx="4" ry="2.25" fill="#927955" stroke="none"/>
+    <path d="M472 290v25a34 19.43 0 0 0 68 0v-25Z" fill="#7d9983" stroke-width="1.65"/>
+    <path d="M475 314a31 17.43 0 0 0 62 0" fill="none" stroke="#9ab194" stroke-width="1.65"/>
+    <ellipse cx="506" cy="290" rx="34" ry="19.43" fill="url(#grid-git-sage)" stroke-width="1.7"/>
+    <ellipse cx="506" cy="290" rx="28" ry="16.43" fill="none" stroke="#f9f2da" stroke-width="1.1" opacity=".82"/>
+    <text x="506" y="294" fill="#34434c" font-size="15" stroke="none" text-anchor="middle" font-weight="740">✓</text>
+    <g>
+    <rect x="355" y="190" width="80" height="26" fill="#eef4e9" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="367" cy="203" r="2.8" fill="#357b74" stroke="none"/><text x="398" y="208" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">main</text>
+    </g>
+    <g>
+    <rect x="196.5" y="338" width="149" height="26" fill="#fff1d0" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="208.5" cy="351" r="2.8" fill="#a36a36" stroke="none"/><text x="274" y="356" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">practice-branch</text>
+    </g>
+    <g>
+    <rect x="511.5" y="266" width="107" height="26" fill="#eef4e9" rx="7" stroke="#b5af95" stroke-width="1.1"/><circle cx="523.5" cy="279" r="2.8" fill="#357b74" stroke="none"/><text x="568" y="284" fill="#34434c" font-size="14" stroke="none" text-anchor="middle" font-weight="720">병합 커밋</text>
+    </g>
+  </g>
+</svg>

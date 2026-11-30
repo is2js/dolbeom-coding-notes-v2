@@ -1,0 +1,159 @@
+.lesson-preview-progress-panel { position: relative; }
+
+.lesson-preview-progress {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid #ded4bf;
+  background: #f3eee0;
+  color: #415a4e;
+}
+
+.lesson-preview-progress > summary {
+  display: grid;
+  grid-template-columns: 1fr auto 10px;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 60px 9px 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.lesson-preview-progress > summary::-webkit-details-marker { display: none; }
+.lesson-preview-progress > summary:hover { background: #ece9da; }
+.lesson-preview-progress > summary:focus-visible { outline: 2px solid #795b32; outline-offset: -2px; }
+.lesson-preview-progress > summary::after {
+  content: '';
+  justify-self: center;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.lesson-preview-progress[open] > summary::after { transform: translateY(1px) rotate(225deg); }
+.lesson-preview-progress-title { font-size: 12px; font-weight: 740; }
+.lesson-preview-progress-total { font-size: 11px; font-variant-numeric: tabular-nums; }
+.lesson-preview-progress-reset {
+  position: absolute;
+  inset: 7px 8px auto auto;
+  min-height: 30px;
+  padding: 3px 6px;
+  border: 1px solid #c6b99c;
+  border-radius: 5px;
+  background: #fbf6e8;
+  color: #625b49;
+  font-size: 11px;
+  font-weight: 650;
+}
+.lesson-preview-progress-reset:hover:not(:disabled) { background: #eae2cf; }
+.lesson-preview-progress-reset:disabled { opacity: .55; }
+.progress-reset-dialog {
+  width: min(400px, calc(100% - 32px));
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #bcb298;
+  border-radius: 10px;
+  background: #faf5e9;
+  color: #37483f;
+}
+.progress-reset-dialog::backdrop { background: #252a2859; }
+.progress-reset-dialog h2 { margin: 0; font-size: 17px; font-weight: 750; }
+.progress-reset-dialog p { margin: 8px 0 16px; font-size: 13px; line-height: 1.6; }
+.progress-reset-dialog form > div { display: flex; justify-content: flex-end; gap: 8px; }
+.progress-reset-dialog button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #c6b99c;
+  border-radius: 6px;
+  background: #f8f1e1;
+  font-size: 13px;
+}
+.progress-reset-dialog button:last-child { border-color: #a47258; color: #6b3926; background: #f3e1d5; }
+.progress-reset-dialog button:focus-visible { outline: 2px solid #795b32; outline-offset: 2px; }
+.lesson-preview-progress-detail { padding: 0 13px 9px; }
+
+.lesson-preview-progress-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px;
+  margin: 0;
+  padding: 4px 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.lesson-preview-progress-meta strong { font-variant-numeric: tabular-nums; }
+.lesson-preview-progress-meter { margin-block-end: 3px; }
+.lesson-preview-progress-meter progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  margin: 2px 0 5px;
+  overflow: hidden;
+  border: 1px solid #a59772;
+  border-radius: 6px;
+  background: #fffbf0;
+  color: #a8bd8c;
+}
+.lesson-preview-progress-meter progress::-webkit-progress-bar { background: transparent; }
+.lesson-preview-progress-meter progress::-webkit-progress-value { background: #a8bd8c; }
+.lesson-preview-progress-meter progress::-moz-progress-bar { background: #a8bd8c; }
+
+.lesson-preview-progress-caption {
+  margin: 5px 0 3px;
+  padding-top: 6px;
+  border-top: 1px solid #ddd8c7;
+  color: #5d6758;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.lesson-preview-outline .lesson-preview-progress-lessons {
+  max-height: min(29dvh, 215px);
+  padding-right: 3px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.lesson-preview-progress-lessons:focus-visible { outline: 2px solid #795b32; outline-offset: 1px; }
+.lesson-preview-progress-lessons li {
+  display: grid;
+  grid-template-columns: 13px minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 7px;
+  padding: 3px 0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.lesson-preview-topic-gauge {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  width: 13px;
+  height: 13px;
+  margin-top: 1px;
+  overflow: hidden;
+  border: 1px solid #a68c48;
+  border-radius: 2px;
+  background: #f8edc5;
+}
+.lesson-preview-topic-gauge > span {
+  height: 100%;
+  background: #d8ac48;
+}
+.lesson-preview-topic-gauge.is-done::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 4px;
+  inset: 3px 0 0 2px;
+  transform: rotate(-45deg);
+  border: solid #554116;
+  border-width: 0 0 1.5px 1.5px;
+}
+.lesson-preview-progress-topic { color: #46544b; overflow-wrap: anywhere; }
+.lesson-preview-progress-status { color: #5d6758; font-variant-numeric: tabular-nums; }
+.lesson-preview-progress-status.is-done { color: #355f48; font-weight: 750; }
